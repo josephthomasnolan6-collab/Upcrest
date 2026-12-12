@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en-IE">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Upcrest — Web design for Irish businesses</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#092443;background:#fafbf8;font:1rem/1.55 Arial,sans-serif}a{color:inherit;text-decoration:none}button,input,textarea,select{font:inherit;color:inherit}button,a{cursor:pointer}button{border:0;background:none;padding:0}header,nav,.row,footer{display:flex;align-items:center;justify-content:space-between;gap:24px}header,main,footer,.intro{width:min(87%,1260px);margin:auto}header{height:94px;position:relative;z-index:2;border-bottom:1px solid #163e6129}nav{gap:38px;font-weight:600;font-size:.95rem}nav a:hover,footer a:hover{text-decoration:underline}.logo{display:flex;gap:9px;align-items:center;font-size:1.75rem;font-weight:750;letter-spacing:-1.6px}.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:14px 23px;font-weight:bold;border-radius:30px;background:#082646;color:white;transition:.2s}.btn:hover{background:#1756af;color:white}.light{background:#ffffff80;border:1px solid #19395b55;color:#092443}.blue{background:#1658df}header .btn{padding:11px 22px}.hero{background:linear-gradient(155deg,#d4eaff,#f4f9fa 54%,#ffebc4);position:relative;overflow:hidden}.intro{position:relative;padding:clamp(75px,7vw,120px) 0 202px;pointer-events:none}.intro a,.intro button{pointer-events:auto}.art{position:absolute;width:100%;height:100%;inset:0}.tag{font-size:.8rem;text-transform:uppercase;letter-spacing:2px;font-weight:bold;color:#1650b6;display:flex;align-items:center;gap:10px}.tag:before{content:'';width:30px;height:2px;background:currentColor}h1,h2,h3,p{margin:0}h1,h2,h3{letter-spacing:-.065em;line-height:1.02}h1{font-size:clamp(4rem,6.6vw,7.3rem);margin:24px 0}em{color:#1658df;font-style:normal}.intro p{font-size:clamp(1.1rem,1.42vw,1.35rem);max-width:min(43%,490px);color:#284660}.actions{display:flex;gap:13px;margin-top:30px;flex-wrap:wrap}section{padding:85px 0;border-bottom:1px solid #cad6dd}h2{font-size:clamp(2.5rem,4vw,4.6rem);margin:18px 0 40px}h3{font-size:1.65rem;letter-spacing:-.04em;margin-bottom:12px}.services{display:grid;grid-template-columns:repeat(3,1fr);gap:5%}.services svg{width:38px;margin-bottom:20px;stroke:#1658df;fill:none;stroke-width:1.6}.services p,section p{color:#415970}.work{display:grid;grid-template-columns:1fr 1.4fr;align-items:center;gap:7%}.sample{border-radius:18px;background:#112224;color:white;padding:8%;text-align:left;overflow:hidden;position:relative}.sample strong{font-size:clamp(2rem,4vw,4rem);display:block;letter-spacing:-.05em;line-height:1.02;margin:45px 0;position:relative}.yellow{color:#e6fc58}.sample:before{content:'';position:absolute;inset:0;background:repeating-linear-gradient(120deg,transparent 0 15px,#e6fc5844 16px 18px);clip-path:polygon(76% 0,100% 0,100% 100%,50% 100%,80% 47%,61% 47%)}summary{cursor:pointer;font-size:1.15rem;font-weight:bold}details{padding:20px 0;border-top:1px solid #ccd7e0}details p{max-width:680px;margin-top:12px}footer{padding:35px 0}dialog{border:none;border-radius:22px;width:min(92%,560px);padding:32px;color:inherit}dialog::backdrop{background:#001830aa}dialog h2{font-size:2.1rem;margin:16px 0}label{display:block;font-weight:bold;margin:16px 0}input,textarea,select{display:block;border:1px solid #bccbd8;border-radius:9px;width:100%;padding:10px;background:white;font-weight:400;margin-top:6px}textarea{resize:vertical}.close{font-size:1.8rem;line-height:1;padding:5px}#demo{background:#112224;color:white}#demo details{border-color:#ffffff30}#demo p{color:#d8e6e5}#demo summary{color:#e6fc58}#menu{display:none}
+@media(max-width:850px){nav{gap:16px}.intro{padding-bottom:225px}.intro p{max-width:51%}.services{gap:22px}}
+@media(max-width:730px){header{height:74px;gap:12px}.logo{font-size:1.4rem}.logo svg{width:33px}header .btn{margin-left:auto;padding:9px 14px;font-size:.88rem}#menu{display:block;font-size:1.4rem}nav{display:none;position:absolute;top:100%;width:100%;background:white;padding:22px;border-radius:12px;box-shadow:0 12px 30px #00234b18}nav.open{display:grid}.art{inset:auto 0 0 auto;width:138%;height:clamp(300px,75vw,420px)}.intro{padding:52px 0 clamp(248px,61vw,340px)}.intro p{max-width:100%;font-size:1.06rem}.tag{font-size:.75rem;letter-spacing:1.4px}h1{font-size:clamp(2.85rem,10.7vw,4.5rem);margin:17px 0}.actions{gap:8px;margin-top:22px}.actions .btn{font-size:.91rem;padding:13px 16px}.work,.services{grid-template-columns:1fr;gap:35px}section{padding:55px 0}h2{margin-bottom:26px}dialog{padding:23px}footer{flex-wrap:wrap}}
+</style>
+<div class="hero" id="home">
+<svg class="art" viewBox="0 0 1440 820" preserveAspectRatio="none" aria-hidden="true">
+<defs>
+<linearGradient id="rock" x2=".4" y2="1"><stop stop-color="#387af3"/><stop offset="1" stop-color="#10397c"/></linearGradient>
+<filter id="grain"><feTurbulence baseFrequency=".48" numOctaves="3" stitchTiles="stitch"/></filter>
+<path id="pine" d="M0 0l-4 14 2-1-6 13 4-2-7 14 6-2-9 15 11-2v8h6v-8l11 2-9-15 6 2-7-14 4 2-6-13 2 1z"/>
+<path id="bird" d="M0 0q9 0 14 8 6-6 17-5-11 1-17 9Q9 4 0 0"/>
+</defs>
+<circle cx="1195" cy="315" r="115" fill="#ff985a"/>
+<path fill="white" opacity=".8" d="M700 340q55-12 99-8 32-35 77-14 36-9 64 11l82 7zm550-82q36-7 68-7 50-37 96-10l26-4v21z"/>
+<g fill="#183c64"><use href="#bird" transform="translate(905 228) rotate(-17)"/><use href="#bird" transform="translate(860 265) scale(.65)"/><use href="#bird" transform="translate(932 271) scale(.5)"/></g>
+<path fill="#aacdf6" d="M0 658l126-32 99 29 168-57 95 14 159-76 31 7 110-71 57 17 141-66 361-37 93-64v498H0z"/>
+<path fill="#76acf1" d="M0 688l210-24 112 22 230-74 57 6 190-87 55-5 412-34 91-75 83-23v426H0z"/>
+<path fill="url(#rock)" d="M383 757l245-122 126-96 48-12 69-85 30-7 36-40 29-8 112-129 66 84 54 41 52 79 63 17 127 96v245H383z"/>
+<path fill="#edf8ff" d="M1078 258L966 387l-29 8-36 40-30 7-69 85 77-56 26 3 62-57-17 35 65-59-8 33 51-80 20-9 13-38 53 43z"/>
+<path fill="#94c2ff" d="M1078 258l-20 88-51 80 37-29-48 109 77-103 18-104 53 43-26-37zm-107 160-66 56-26-3-77 56-48 12-126 96 138-65 58-19 76-54z"/>
+<path fill="#133b89" d="M1091 299l-18 104-77 103 58-48-36 86 115-108-9-71 74 18-54-41zm108 100 6 61 47 62 61-43-63-17z"/>
+<path fill="#326dd2" d="M540 758l350-173 88-21 98-78 46 2 95-59 70 40 77-9 76-46v406z"/>
+<path fill="#154994" d="M0 709l176 5 176 26 237-44 152-53 93 4 226-89 87-9 180-81 113-23v375H0z"/>
+<path fill="#0b346c" d="M0 680q200 25 392 80 220-34 380-45 240-49 399-120l269-93v318H0z"/>
+<g id="trees" fill="#082646"></g>
+<path fill="#082646" d="M0 725Q320 800 608 779T1050 705L1440 590V820H0Z"/>
+<rect width="100%" height="100%" opacity=".10" filter="url(#grain)" style="mix-blend-mode:multiply"/>
+</svg>
+<header><a class="logo" href="#home"><svg width="43" height="33" viewBox="0 0 44 33" fill="#1658df"><path d="M0 31 17 2l5 8-12 21zm15 0L29 7l15 24H34l-5-9-5 9z"/></svg>Upcrest</a>
+<nav><a href="#services">Services</a><a href="#work">Our work</a><a href="#pricing">Pricing</a><a href="#faq">FAQs</a></nav>
+<button class="btn" data-quote>Get a quote</button><button id="menu" aria-label="Menu" aria-expanded="false">☰</button></header>
+<div class="intro"><div class="tag">Irish web design studio</div>
+<h1>Websites that<br><em>win you work.</em></h1>
+<p>We build fast, mobile-friendly websites that help Irish small businesses turn local searches into enquiries.</p>
+<div class="actions"><button class="btn blue" data-quote>Get a free quote</button><a class="btn light" href="#work">View our work</a></div></div></div>
+<main>
+<section id="services"><div class="tag">Services</div><h2>Built around your customers.</h2>
+<div class="services">
+<div><svg viewBox="0 0 32 32"><rect x="2" y="4" width="28" height="24" rx="3"/><path d="M2 11h28M7 8h2m2 0h2M12 11v17"/></svg><h3>Website design</h3><p>Show people what you do, where you work and how to get in touch, even on a small phone screen.</p></div>
+<div><svg viewBox="0 0 32 32"><path d="M16 30S5 19 5 13a11 11 0 1 1 22 0c0 6-11 17-11 17Z"/><circle cx="16" cy="13" r="4"/></svg><h3>Local search</h3><p>Give each service a clear description and use the town and county names your customers search for.</p></div>
+<div><svg viewBox="0 0 32 32"><path d="M3 5h26v19H13l-8 6v-6H3zM8 12h16M8 17h10"/></svg><h3>Enquiries & bookings</h3><p>Let customers call in a tap, describe a job in a quote form or book through your existing calendar.</p></div>
+</div></section>
+<section class="work" id="work"><div><div class="tag">Our work</div><h2>Westline Electrical</h2><p>A concept for a fictional Galway electrician. Try choosing a service and preparing a callback request.</p><div class="actions"><button class="btn" onclick="document.querySelector('#demo').showModal()">Explore demo</button></div></div>
+<button class="sample" onclick="document.querySelector('#demo').showModal()"><b class="yellow">ϟ WESTLINE ELECTRICAL</b><strong>Your local<br>electrician<br>in Galway.</strong><span class="yellow">Request a callback</span></button></section>
+<section id="pricing"><div class="tag">Pricing</div><h2>What does a website cost?</h2><div class="services"><div><h3>One page · €299</h3><p>A single page with services, photos, areas covered and click-to-call contact details.</p></div><div><h3>Up to five pages · €599</h3><p>Room for individual services, a project gallery, business background and a dedicated contact page.</p></div><div><h3>Custom project</h3><p>Tell us about your booking system or other requirements for a tailored estimate.</p></div></div><div class="actions"><button class="btn blue" data-quote>Get a free quote</button></div><br><p>Guide prices only. Domain, hosting and third-party fees are separate.</p></section>
+<section id="faq"><div class="tag">FAQs</div><h2>Before we start</h2>
+<details><summary>What do I need to provide?</summary><p>Your business name, services, locations and preferred contact details are enough to begin. Photos of completed jobs help customers see your work.</p></details>
+<details><summary>Can I keep my existing domain?</summary><p>Yes, if you control the domain. We can connect it at launch and keep your business email settings in place.</p></details>
+<details><summary>How long will it take?</summary><p>We agree a timeline after reviewing your brief. The number of pages, availability of photos and any booking integrations affect the launch date.</p></details></section>
+</main><footer><b>© Upcrest</b><a href="#home">Back to top</a><button class="btn" data-quote>Get a quote</button></footer>
+<dialog id="quote"><div class="row"><b>Upcrest</b><button class="close" aria-label="Close" onclick="this.closest('dialog').close()">×</button></div>
+<h2>Get a free quote</h2><p>Prepare your brief and paste it into your conversation with Upcrest. Nothing is sent automatically.</p>
+<form id="brief"><label>Business name and location<input required name="business" placeholder="e.g. Westline Electrical, Galway"></label><label>Website type<select name="plan"><option>One page (€299 guide price)</option><option>Up to five pages (€599 guide price)</option><option>Custom project or unsure</option></select></label><label>What do you need?<textarea required name="needs" rows="3" placeholder="Services, booking links, deadline…"></textarea></label><button class="btn blue">Copy quote request</button><p role="status"></p><textarea hidden readonly aria-label="Quote request"></textarea></form></dialog>
+<dialog id="demo"><div class="row"><b class="yellow">ϟ WESTLINE · DEMO</b><button class="close" aria-label="Close" onclick="this.closest('dialog').close()">×</button></div><h2>Your local electrician in Galway.</h2>
+<details><summary>Lighting</summary><p>Indoor and outdoor lighting for your home or business.</p></details><details><summary>EV charging</summary><p>Home charger assessments and installation across Galway.</p></details><form id="callback"><label>Choose a service<select name="service"><option>Lighting</option><option>EV charging</option><option>Other electrical work</option></select></label><label>Preferred callback time<select name="slot"><option>Morning</option><option>Afternoon</option></select></label><button class="btn" style="background:#e6fc58;color:#112224">Preview callback request</button><p role="status"></p></form></dialog>
+<script>
+let seed=51;function rand(){return (seed=seed*16807%2147483647)/2147483647}
+let forest='';for(let x=0;x<1440;x+=3+rand()*8){
+const scale=(.3+rand()*.78)*(x>1020?1.7:x<220?1.1:.6);
+let y=x<608?725+54*(1-(1-x/608)**2):x<1050?779-74*((x-608)/442)**1.7:705-115*(x-1050)/390;
+forest+='<use href="#pine" transform="translate('+x+' '+(y+9-scale*54)+') scale('+scale+')"/>'}
+document.querySelector('#trees').innerHTML=forest;
+const nav=document.querySelector('nav'),menu=document.querySelector('#menu');
+menu.onclick=()=>menu.setAttribute('aria-expanded',nav.classList.toggle('open'));
+nav.onclick=()=>{nav.classList.remove('open');menu.setAttribute('aria-expanded','false')};
+document.querySelectorAll('[data-quote]').forEach(b=>b.onclick=()=>document.querySelector('#quote').showModal());
+document.querySelector('#brief').onsubmit=async e=>{
+e.preventDefault();let f=e.target,d=new FormData(f),s=f.querySelector('p'),out=f.querySelector('[readonly]');
+out.value='Hi Upcrest, could I get a quote for '+d.get('business')+'?\n'+d.get('plan')+'\n'+d.get('needs');out.hidden=false;
+try{await navigator.clipboard.writeText(out.value);s.textContent='Copied. Paste this into your message to Upcrest.'}catch{out.select();s.textContent='Select and copy the text below.'}};
+document.querySelector('#callback').onsubmit=e=>{e.preventDefault();let d=new FormData(e.target);e.target.querySelector('p').textContent=d.get('service')+' · '+d.get('slot')+' callback. Demo only. No request sent.'};
+</script></html>
