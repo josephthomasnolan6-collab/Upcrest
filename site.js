@@ -192,7 +192,11 @@ if ($("#quote")) {
     const date = new Date()
     const today = new Date(date.getTime() - date.getTimezoneOffset() * 60000).toISOString().slice(0, 10)
     let error = ""
-    if (field.required && !value) error = "Please complete this field."
+    if (field.required && !value) {
+      if (field.tagName === "SELECT") error = "Choose a service or select “Help me decide”."
+      else if (field.tagName === "TEXTAREA") error = "Describe the problem in at least 10 characters."
+      else error = field.type === "email" ? "Enter a sample email address." : "Enter a fictional name."
+    }
     else if (field.type === "email" && (field.validity.typeMismatch || !/@[^@]+\.[^@]+$/.test(value)))
       error = "Enter a complete email address."
     else if (
@@ -212,6 +216,7 @@ if ($("#quote")) {
   fields.forEach((field, i) => {
     const message = document.createElement("small")
     message.id = "error" + i
+    message.setAttribute("aria-live", "polite")
     field.setAttribute("aria-describedby", message.id)
     field.after(message)
     field.oninput = () => {
@@ -260,7 +265,7 @@ if ($("#quote")) {
     next = document.createElement("button")
   back.type = next.type = "button"
   back.textContent = "Back"
-  next.textContent = "Continue"
+  next.textContent = "Continue →"
   controls.append(back, next)
   form.prepend(stepHeading)
   const submitRow = $("form .primary").parentElement
@@ -279,6 +284,7 @@ if ($("#quote")) {
     clearPreview()
     stepHeading.textContent = "Step " + (step + 1) + " of 3 · " + stepNames[step]
     progress.value = step + 1
+    progress.setAttribute("aria-valuetext", stepHeading.textContent)
     fields.forEach((f, i) => {
       f.parentElement.hidden = !stepGroups[step].includes(i)
     })
@@ -286,7 +292,10 @@ if ($("#quote")) {
     next.hidden = step === 2
     submitRow.hidden = step !== 2
     $(".example").hidden = step !== 0
-    if (focus) stepHeading.focus()
+    if (focus) {
+      stepHeading.focus({ preventScroll: true })
+      stepHeading.scrollIntoView({ block: "nearest" })
+    }
   }
   function move(step, replace = false) {
     history[replace ? "replaceState" : "pushState"](
@@ -305,7 +314,7 @@ if ($("#quote")) {
   form.onsubmit = (e) => {
     e.preventDefault()
     if (briefStep < 2) return next.click()
-    const invalid = fields.find((f) => !validate(f))
+    const [invalid] = fields.filter((f) => !validate(f))
     if (invalid) {
       const step = stepGroups.findIndex((g) => g.includes(fields.indexOf(invalid)))
       if (step !== briefStep) move(step, true)

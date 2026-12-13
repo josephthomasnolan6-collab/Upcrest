@@ -698,4 +698,18 @@
         transition: none !important;
       }
     }
-  
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+  ::view-transition-group(root) { animation-duration: .18s; }
+  button, .btn { transition: transform .16s ease, box-shadow .16s ease, background-color .16s ease, color .16s ease; }
+  @media (hover:hover) {
+    button:enabled:hover, .btn:hover { transform: translateY(-1px); box-shadow: 0 3px 8px #191a1c14; }
+  }
+  button:enabled:active, .btn:active { transform: scale(.98); box-shadow:none; transition-duration:80ms; }
+}
+
+.demo select, .demo .btn, .demo summary {min-height:46px;font-size:16px}
+.demo :focus-visible {outline:3px solid currentColor;outline-offset:4px}
+.demo .banner a {display:inline-flex;align-items:center;min-height:44px}
+@media(max-width:600px){.demo .banner{padding:6px 12px}.demo .row{gap:12px;flex-wrap:wrap}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}

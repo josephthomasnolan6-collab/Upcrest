@@ -39,3 +39,6 @@ Fast-forwarded to 7d4220c. Reused the eight service pages, gallery, concept artw
 ## Multi-page review after 7d4220c
 
 Chromium on the local /Upcrest/ mount passed docs/redesign/navigation.py at 375 and 1440 widths. Covered page loading and overflow, mobile menu and Escape, gallery, demo actions, legacy routes, preselection, wizard validation, history and draft preview. docs/redesign/links.py resolved 60 destinations including fragments and queries. No real device or delivery test. Submission is disabled. Prior environment and single-page QA notes above are historical.
+
+## 2026-12-13 · Interaction refinement from df91bd4
+Reused service icons for demo links, clarified control hierarchy, increased phone targets and refined current-page states and transitions. Added field-specific feedback and progress announcements. Chromium navigation passed at 375 and 1440, trade lifecycle at 320, 390, 768 and 1280. Targeted hover, reduced motion, gallery handoff and validation checks passed after fixing simultaneous missing-field feedback. No live submission or production change.

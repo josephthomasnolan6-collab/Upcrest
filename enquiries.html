@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en-IE"><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; script-src 'sha256-4EVIm761nx8uycoGxVOIYPSEh7Un5Cl6t4ksUVxzEdc='; style-src 'sha256-EmRrzC+KNnPc63pm3uvUXDpIv6+fdLpDwTR2MeYd9sg='; form-action 'none'; base-uri 'none'; connect-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; script-src 'sha256-4EVIm761nx8uycoGxVOIYPSEh7Un5Cl6t4ksUVxzEdc='; style-src 'sha256-vQDyYEUy4vPHXtzzoZ7qn3PfU55aEk0ZhXVGXENE/dA='; form-action 'none'; base-uri 'none'; connect-src 'none'">
 <meta name="description" content="Explore fictional trade enquiries, follow-ups and job statuses in a local simulation."><link rel="icon" href="mark.svg"><meta property="og:title" content="Upcrest · Trade enquiry simulator"><meta property="og:description" content="Explore fictional jobs and follow-up reminders."><title>Upcrest · Enquiries</title>
 <style>
 *{box-sizing:border-box}
@@ -69,6 +69,21 @@ main{padding:22px 0}.metrics{grid-template-columns:1fr 1fr;gap:9px;margin:16px 0
 .row{grid-template-columns:1fr auto;padding:14px 12px;gap:4px}.row .person{grid-column:1;grid-row:1}.row .job{grid-column:1/-1;grid-row:2;margin-left:48px;font-weight:400;font-size:13px}.job small{display:inline;margin-left:6px}
 .row svg,.head{display:none}.pad,dialog{padding:16px}.tools{flex-wrap:wrap}.tools select{flex:1;padding-inline:8px}.primary{padding:11px 13px;font-size:14px}.fields{grid-template-columns:1fr}.eyebrow{letter-spacing:1px}.tag{padding:5px 8px}
 }
+
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+  ::view-transition-group(root) { animation-duration: .18s; }
+  button, .btn { transition: transform .16s ease, box-shadow .16s ease, background-color .16s ease, color .16s ease; }
+  @media (hover:hover) {
+    button:enabled:hover, .btn:hover { transform: translateY(-1px); box-shadow: 0 3px 8px #191a1c14; }
+  }
+  button:enabled:active, .btn:active { transform: scale(.98); box-shadow:none; transition-duration:80ms; }
+}
+
+:focus-visible {outline:3px solid #c23e11;outline-offset:3px}
+nav button.active {box-shadow:inset 0 -3px #ff561e}
+input,select,textarea {font-size:16px;min-height:46px}
+@media(max-width:600px){main>p:first-child{line-height:1.75;font-size:14px}main>p:first-child a{display:inline-flex;align-items:center;min-height:44px}}
 </style>
 <header><div class="wrap flex"><div class="logo"><img src="mark.svg" alt="" width="40" height="32"><a href="index.html">Upcrest</a></div>
 <nav><button id="dash">Dashboard</button><button id="customer">Customer form</button></nav>
