@@ -42,3 +42,6 @@ Chromium on the local /Upcrest/ mount passed docs/redesign/navigation.py at 375 
 
 ## 2026-12-13 · Interaction refinement from df91bd4
 Reused service icons for demo links, clarified control hierarchy, increased phone targets and refined current-page states and transitions. Added field-specific feedback and progress announcements. Chromium navigation passed at 375 and 1440, trade lifecycle at 320, 390, 768 and 1280. Targeted hover, reduced motion, gallery handoff and validation checks passed after fixing simultaneous missing-field feedback. No live submission or production change.
+
+## 2026-12-13 · Release preparation from 7f19591
+8d3c24c corrected stale Back/Forward wizard steps after reset or edits. Touch-emulated WebKit and Chromium passed. Disconnected transport passed mocked checks. Local merge and revert reproduced both trees. See RELEASE_QA.md and ROADMAP.md for launch gates. No visual changes, live data, spend or deployment.
