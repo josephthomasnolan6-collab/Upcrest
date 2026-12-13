@@ -297,9 +297,11 @@ if ($("#quote")) {
       stepHeading.scrollIntoView({ block: "nearest" })
     }
   }
+  // Invalidate prior step entries after clearing without storing form values.
+  let revision = 0
   function move(step, replace = false) {
     history[replace ? "replaceState" : "pushState"](
-      { step },
+      { step, revision },
       "",
       location.pathname + location.search + "#step-" + (step + 1),
     )
@@ -324,12 +326,20 @@ if ($("#quote")) {
     preview(e)
   }
   form.addEventListener("reset", () => {
+    revision++
     move(0, true)
     $("#example").disabled = false
   })
   $("#editBrief button").onclick = () => move(0, true)
   $("#example").addEventListener("click", () => fields[3].focus())
-  window.addEventListener("popstate", (e) => render(e.state?.step ?? 0))
-  history.replaceState({ step: 0 }, "", location.pathname + location.search)
+  window.addEventListener("popstate", ({ state }) => {
+    if (state?.revision !== revision) return move(0, true)
+    // Forward must respect the same prerequisites as Continue after edits.
+    for (let i = 0; i < state.step; i++) {
+      if (stepGroups[i].some((index) => !validate(fields[index]))) return move(i, true)
+    }
+    render(state.step)
+  })
+  history.replaceState({ step: 0, revision }, "", location.pathname + location.search)
   render(0, false)
 }
