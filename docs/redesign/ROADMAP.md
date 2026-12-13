@@ -33,3 +33,6 @@ In an isolated test build, allow only the approved HTTPS form path in brief.html
 ## Next checkpoint · ad1ec1b
 
 The owner supplied an approved test destination. A provider response is verified. Await confirmation of the exact test in the intended mailbox without requesting the email address. Keep the public CSP closed and never promote the fictional-only harness to production. Use a separate reviewed live binding after explicit approval and privacy, server validation, spam controls and account ownership checks. See RELEASE_QA.md. Keep the original customer currency in every proposal. No listing-specific drafts until dated source records are available.
+
+## Dashboard storage confirmed
+Supersedes the inbox verification gate. Use Formspree directly. Resolve host eligibility and controller sign-off per _release/LAUNCH.md. Deployment and public enquiry activation require separate approval.

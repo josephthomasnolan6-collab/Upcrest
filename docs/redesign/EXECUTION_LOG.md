@@ -48,3 +48,6 @@ Reused service icons for demo links, clarified control hierarchy, increased phon
 
 ## 2026-12-13 · ad1ec1b from e531a72
 One controlled synthetic Formspree acceptance, no public activation. Fixed heading order and keyboard skip resetting wizard progress. Added canonical and social metadata and a repeatable local verification command. See RELEASE_QA.md for test coverage and rollback. No AGENTS.md located. Existing Drive quote template reviewed. Editable business templates are private deliverables outside the public source tree. No verified listing records recovered, no customer contact and no spend.
+
+## 13 December 2026 · Dashboard-first release candidate
+Owner verified storage of UPCREST-QA-A25E32D36917. Built the isolated simulation and offline production packager from 905c58a. No changes to public site files. See _release/LAUNCH.md for remaining gates and RELEASE_QA.md for test results.
