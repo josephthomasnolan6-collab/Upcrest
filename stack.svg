@@ -1,0 +1,138 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 540"><defs>
+<pattern id="grid" width="18" height="18" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="#bcbab2"/></pattern>
+<radialGradient id="fade"><stop stop-color="white"/><stop offset=".74" stop-color="white"/><stop offset="1" stop-color="white" stop-opacity="0"/></radialGradient>
+<mask id="m"><ellipse cx="310" cy="270" rx="310" ry="270" fill="url(#fade)"/></mask>
+<filter id="shadow" x="-60%" y="-70%" width="220%" height="260%"><feGaussianBlur stdDeviation="13"/></filter>
+<path id="tile" d="M-171 -14 -24 -97 Q0 -110 24 -97 L171 -14 Q196 0 171 14 L24 97 Q0 110 -24 97 L-171 14 Q-196 0 -171 -14Z"/>
+<linearGradient id="g0" y2="0">
+<stop offset="0" stop-color="#dbdad5"/>
+<stop offset="0.48" stop-color="#fdfdfc"/>
+<stop offset="0.54" stop-color="#c3c2bd"/>
+<stop offset="1" stop-color="#aaa9a5"/>
+</linearGradient>
+<linearGradient id="g1" y2="0">
+<stop offset="0" stop-color="#28282a"/>
+<stop offset="0.48" stop-color="#59595b"/>
+<stop offset="0.54" stop-color="#171719"/>
+<stop offset="1" stop-color="#303031"/>
+</linearGradient>
+<linearGradient id="g2" y2="0">
+<stop offset="0" stop-color="#fa4610"/>
+<stop offset="0.48" stop-color="#ff9555"/>
+<stop offset="0.54" stop-color="#d42e00"/>
+<stop offset="1" stop-color="#ff5617"/>
+</linearGradient>
+<linearGradient id="g3" y2="1">
+<stop offset="0" stop-color="white"/>
+<stop offset="1" stop-color="#e6e5e0"/>
+</linearGradient>
+<linearGradient id="g4" y2="1">
+<stop offset="0" stop-color="#49494b"/>
+<stop offset="1" stop-color="#202023"/>
+</linearGradient>
+<linearGradient id="g5" y2="1">
+<stop offset="0" stop-color="#ff7738"/>
+<stop offset="1" stop-color="#ff4008"/>
+</linearGradient>
+</defs><rect width="100%" height="100%" fill="url(#grid)" mask="url(#m)"/>
+<g fill="none" stroke="#969690" stroke-width="1.4" stroke-dasharray="5 5"><path d="M75 143v67l234 135 233-135v-96M80 373l230-132 239 138v43"/></g>
+<g transform="translate(310 352)"><use href="#tile" y="46" filter="url(#shadow)" opacity=".29"/>
+<use href="#tile" y="24" fill="url(#g0)"/>
+<use href="#tile" y="23" fill="url(#g0)"/>
+<use href="#tile" y="22" fill="url(#g0)"/>
+<use href="#tile" y="21" fill="url(#g0)"/>
+<use href="#tile" y="20" fill="url(#g0)"/>
+<use href="#tile" y="19" fill="url(#g0)"/>
+<use href="#tile" y="18" fill="url(#g0)"/>
+<use href="#tile" y="17" fill="url(#g0)"/>
+<use href="#tile" y="16" fill="url(#g0)"/>
+<use href="#tile" y="15" fill="url(#g0)"/>
+<use href="#tile" y="14" fill="url(#g0)"/>
+<use href="#tile" y="13" fill="url(#g0)"/>
+<use href="#tile" y="12" fill="url(#g0)"/>
+<use href="#tile" y="11" fill="url(#g0)"/>
+<use href="#tile" y="10" fill="url(#g0)"/>
+<use href="#tile" y="9" fill="url(#g0)"/>
+<use href="#tile" y="8" fill="url(#g0)"/>
+<use href="#tile" y="7" fill="url(#g0)"/>
+<use href="#tile" y="6" fill="url(#g0)"/>
+<use href="#tile" y="5" fill="url(#g0)"/>
+<use href="#tile" y="4" fill="url(#g0)"/>
+<use href="#tile" y="3" fill="url(#g0)"/>
+<use href="#tile" y="2" fill="url(#g0)"/>
+<use href="#tile" y="1" fill="url(#g0)"/>
+<use href="#tile" fill="url(#g3)" stroke="white" stroke-opacity=".5"/>
+<ellipse cx="110" cy="45.85000000000001" rx="3" ry="3.6" fill="#747471"/>
+<ellipse cx="122" cy="39.07000000000001" rx="3" ry="3.6" fill="#747471"/>
+<ellipse cx="134" cy="32.290000000000006" rx="3" ry="3.6" fill="#747471"/>
+</g>
+<g transform="translate(310 264)"><use href="#tile" y="46" filter="url(#shadow)" opacity=".29"/>
+<use href="#tile" y="24" fill="url(#g1)"/>
+<use href="#tile" y="23" fill="url(#g1)"/>
+<use href="#tile" y="22" fill="url(#g1)"/>
+<use href="#tile" y="21" fill="url(#g1)"/>
+<use href="#tile" y="20" fill="url(#g1)"/>
+<use href="#tile" y="19" fill="url(#g1)"/>
+<use href="#tile" y="18" fill="url(#g1)"/>
+<use href="#tile" y="17" fill="url(#g1)"/>
+<use href="#tile" y="16" fill="url(#g1)"/>
+<use href="#tile" y="15" fill="url(#g1)"/>
+<use href="#tile" y="14" fill="url(#g1)"/>
+<use href="#tile" y="13" fill="url(#g1)"/>
+<use href="#tile" y="12" fill="url(#g1)"/>
+<use href="#tile" y="11" fill="url(#g1)"/>
+<use href="#tile" y="10" fill="url(#g1)"/>
+<use href="#tile" y="9" fill="url(#g1)"/>
+<use href="#tile" y="8" fill="url(#g1)"/>
+<use href="#tile" y="7" fill="url(#g1)"/>
+<use href="#tile" y="6" fill="url(#g1)"/>
+<use href="#tile" y="5" fill="url(#g1)"/>
+<use href="#tile" y="4" fill="url(#g1)"/>
+<use href="#tile" y="3" fill="url(#g1)"/>
+<use href="#tile" y="2" fill="url(#g1)"/>
+<use href="#tile" y="1" fill="url(#g1)"/>
+<use href="#tile" fill="url(#g4)" stroke="white" stroke-opacity=".5"/>
+<ellipse cx="110" cy="45.85000000000001" rx="3" ry="3.6" fill="#ff652a"/>
+<ellipse cx="122" cy="39.07000000000001" rx="3" ry="3.6" fill="#ff652a"/>
+<ellipse cx="134" cy="32.290000000000006" rx="3" ry="3.6" fill="#ff652a"/>
+</g>
+<g transform="translate(310 176)"><use href="#tile" y="46" filter="url(#shadow)" opacity=".29"/>
+<use href="#tile" y="24" fill="url(#g2)"/>
+<use href="#tile" y="23" fill="url(#g2)"/>
+<use href="#tile" y="22" fill="url(#g2)"/>
+<use href="#tile" y="21" fill="url(#g2)"/>
+<use href="#tile" y="20" fill="url(#g2)"/>
+<use href="#tile" y="19" fill="url(#g2)"/>
+<use href="#tile" y="18" fill="url(#g2)"/>
+<use href="#tile" y="17" fill="url(#g2)"/>
+<use href="#tile" y="16" fill="url(#g2)"/>
+<use href="#tile" y="15" fill="url(#g2)"/>
+<use href="#tile" y="14" fill="url(#g2)"/>
+<use href="#tile" y="13" fill="url(#g2)"/>
+<use href="#tile" y="12" fill="url(#g2)"/>
+<use href="#tile" y="11" fill="url(#g2)"/>
+<use href="#tile" y="10" fill="url(#g2)"/>
+<use href="#tile" y="9" fill="url(#g2)"/>
+<use href="#tile" y="8" fill="url(#g2)"/>
+<use href="#tile" y="7" fill="url(#g2)"/>
+<use href="#tile" y="6" fill="url(#g2)"/>
+<use href="#tile" y="5" fill="url(#g2)"/>
+<use href="#tile" y="4" fill="url(#g2)"/>
+<use href="#tile" y="3" fill="url(#g2)"/>
+<use href="#tile" y="2" fill="url(#g2)"/>
+<use href="#tile" y="1" fill="url(#g2)"/>
+<use href="#tile" fill="url(#g5)" stroke="white" stroke-opacity=".5"/>
+<ellipse cx="110" cy="45.85000000000001" rx="3" ry="3.6" fill="white"/>
+<ellipse cx="122" cy="39.07000000000001" rx="3" ry="3.6" fill="white"/>
+<ellipse cx="134" cy="32.290000000000006" rx="3" ry="3.6" fill="white"/>
+</g>
+<path transform="matrix(2.5 1.4 -2.5 1.4 298 106)" fill="white" d="M0 39 20 3h11L11 39zm16 0L34 7l18 32H40l-6-12-7 12z"/>
+<g transform="translate(75 136)"><rect x="-32" y="-22" width="64" height="64" rx="16" opacity=".16" filter="url(#shadow)"/><rect x="-36" y="-36" width="72" height="72" rx="18" fill="white" stroke="#dadad5"/><path d="M-10 -8l-9 8 9 8M10 -8l9 8-9 8M4 -15l-8 30" fill="none" stroke="#232325" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></g>
+<g transform="translate(542 114)"><rect x="-32" y="-22" width="64" height="64" rx="16" opacity=".16" filter="url(#shadow)"/><rect x="-36" y="-36" width="72" height="72" rx="18" fill="white" stroke="#dadad5"/><path d="M3 -18 -13 3H-2L-4 18 13 -4H2Z" fill="none" stroke="#232325" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></g>
+<g transform="translate(80 373)"><rect x="-32" y="-22" width="64" height="64" rx="16" opacity=".16" filter="url(#shadow)"/><rect x="-36" y="-36" width="72" height="72" rx="18" fill="white" stroke="#dadad5"/><path d="M-14 -10a14 5 0 1 0 28 0 14 5 0 1 0-28 0v20a14 5 0 0 0 28 0v-20M-14 0a14 5 0 0 0 28 0" fill="none" stroke="#232325" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></g>
+<g transform="translate(549 422)"><rect x="-32" y="-22" width="64" height="64" rx="16" opacity=".16" filter="url(#shadow)"/><rect x="-36" y="-36" width="72" height="72" rx="18" fill="white" stroke="#dadad5"/><path d="M-15 -13h30v26h-30zM-15 -5H15M-10 -9h1M-4 -9h1" fill="none" stroke="#232325" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></g>
+<circle cx="75" cy="210" r="5" fill="#fc5118"/>
+<circle cx="542" cy="210" r="5" fill="#fc5118"/>
+<circle cx="142" cy="337" r="5" fill="#fc5118"/>
+<circle cx="501" cy="351" r="5" fill="#fc5118"/>
+</svg>
