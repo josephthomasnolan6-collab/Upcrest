@@ -158,6 +158,24 @@ $("#after").onclick = () => compare(true)
 const form = $("form"),
   fields = all("form input, form select, form textarea")
 const draft = $("output")
+function clearPreview() {
+  draft.textContent = ""
+  $("#editBrief").hidden = true
+  $("#example").disabled = fields.some((f) => f !== $("select") && f.value)
+}
+$("#example").onclick = () => {
+  const values = ["Alex Reed", "Sample Studio", "alex@example.com", $("select").value || "Business automation",
+    "We copy online orders into a spreadsheet. Can you flag missed orders and prevent duplicate entries?",
+    "https://example.com", "€500–€750", new Date(Date.now() + 30 * 86400000).toISOString().slice(0, 10)]
+  fields.forEach((field, i) => {
+    field.value = values[i]
+    validate(field)
+  })
+  clearPreview()
+  fields[0].focus()
+}
+$("#editBrief button").onclick = () => fields[0].focus()
+
 function validate(field) {
   const value = field.value.trim()
   const date = new Date()
@@ -182,7 +200,7 @@ fields.forEach((field, i) => {
   field.setAttribute("aria-describedby", message.id)
   field.after(message)
   field.oninput = () => {
-    draft.textContent = ""
+    clearPreview()
     if (field.getAttribute("aria-invalid") === "true") validate(field)
   }
 })
@@ -194,7 +212,8 @@ all("[data-service]").forEach(
     }),
 )
 form.onreset = () => {
-  draft.textContent = ""
+  clearPreview()
+  $("#example").disabled = false
   fields.forEach((field) => {
     field.removeAttribute("aria-invalid")
     field.nextElementSibling.textContent = ""
@@ -204,6 +223,7 @@ form.onsubmit = (e) => {
   e.preventDefault()
   const errors = fields.filter((field) => !validate(field))
   if (errors.length) {
+    clearPreview()
     draft.textContent = "Check the highlighted fields. Nothing was sent."
     errors[0].focus()
     return
@@ -214,5 +234,19 @@ form.onsubmit = (e) => {
       .filter((f) => f.value.trim())
       .map((f) => f.parentNode.firstChild.textContent.split(" (")[0] + ": " + f.value.trim())
       .join("\n")
+  $("#editBrief").hidden = false
+  draft.focus()
+  draft.scrollIntoView({block: "center"})
 }
 $("form .primary").disabled = false
+
+function followSection() {
+  if (location.hash === "#data") $("#data").open = true
+  const service = new URLSearchParams(location.search).get("brief")
+  if (service && /^[1-8]$/.test(service) && location.hash === "#quote") {
+    $("select").selectedIndex = Number(service)
+    history.replaceState(null, "", location.pathname + "#quote")
+  }
+}
+followSection()
+window.addEventListener("hashchange", followSection)

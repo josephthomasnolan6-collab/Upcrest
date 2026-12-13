@@ -25,3 +25,11 @@ Run from the root with a local HTTP server and Playwright for Python. Set BASE t
 ## Checkpoint
 
 Owner review on redesign/on-demand-services. Resume with ROADMAP.md before any live collection or deployment. Recheck upstream main and prototype changes first. No commercial outreach or production changes authorised.
+
+## 2026-12-13 · Owner review from 7da8ec9
+
+Captured full pages for a833cfa, 7da8ec9 and this revision at 1440 and 390. The original shows design examples earlier. The redesign explains scope better but has a longer mobile journey. Changed the preview calls to action to Start a brief and Try the demos. Added the undecided path, preselected service links from all seven demos, direct privacy anchor, fictional autofill, draft review focus, editing and reset. The final state explicitly stops before transmission.
+
+Repeated qa.py at all seven widths, trades.py at four widths and links.py for 21 destinations. axe-core reported zero violations on five initial views. The owner tour exercised a new order, duplicate, recovery, cleanup, comparison, three concept outputs, trade intake and reminder, all three concept handoffs and the dashboard handoff, invalid draft, sample, edit and clear. Captured 23 states plus desktop and mobile comparison pages. No inbox or live provider tests. Preview files live separately from the branch in /workspace/shared/owner and the preview server mounts them at /owner/.
+
+Judgement after fixes, out of ten, with no observed conversion data. Appearance 8, originality 7, trust 6, commercial credibility 6, mobile 8, navigation 8, clarity 8, conversion 4, technical quality 8, positioning 6. The absence of a delivery channel, verified trading identity and genuine case evidence constrains readiness. Do not invent proof.

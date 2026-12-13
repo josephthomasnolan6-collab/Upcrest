@@ -658,3 +658,30 @@ i:after {
   transform-origin: right center;
   transform: rotate(-45deg);
 }
+.textLink {
+  display: block;
+  width: fit-content;
+  margin: 20px 0;
+  color: var(--rust);
+  font-weight: 750;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.example button, #editBrief button, form button[type="reset"] {
+  border-color: #858589;
+}
+output:not(:empty) {
+  border: 1px solid #67686c;
+  border-left: 4px solid var(--orange);
+  background: #232427;
+  padding: 18px;
+  border-radius: 8px;
+  line-height: 1.8;
+}
+output:empty {display: none}
+#data {scroll-margin-top: 40px}
+@media (max-width: 820px) {
+  .choices a:last-child {grid-column: 1/-1}
+  .choices a:after {display:block; right:10px; top:10px}
+  .choices a {padding-right:26px}
+}
