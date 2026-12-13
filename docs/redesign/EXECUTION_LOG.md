@@ -45,3 +45,6 @@ Reused service icons for demo links, clarified control hierarchy, increased phon
 
 ## 2026-12-13 · Release preparation from 7f19591
 8d3c24c corrected stale Back/Forward wizard steps after reset or edits. Touch-emulated WebKit and Chromium passed. Disconnected transport passed mocked checks. Local merge and revert reproduced both trees. See RELEASE_QA.md and ROADMAP.md for launch gates. No visual changes, live data, spend or deployment.
+
+## 2026-12-13 · ad1ec1b from e531a72
+One controlled synthetic Formspree acceptance, no public activation. Fixed heading order and keyboard skip resetting wizard progress. Added canonical and social metadata and a repeatable local verification command. See RELEASE_QA.md for test coverage and rollback. No AGENTS.md located. Existing Drive quote template reviewed. Editable business templates are private deliverables outside the public source tree. No verified listing records recovered, no customer contact and no spend.
