@@ -14,6 +14,6 @@ with sync_playwright() as pw:
   seen.add(url)
   response=p.goto(url)
   if response: assert response.ok
-  p.wait_for_function('!location.hash || document.getElementById(location.hash.slice(1))?.getClientRects().length',timeout=3000)
+  assert p.evaluate('!location.hash || document.getElementById(location.hash.slice(1))?.getClientRects().length'),url
   pending.extend(p.locator('a').evaluate_all('links=>links.map(a=>a.href)'))
  print('Checked destinations',len(seen))

@@ -146,7 +146,7 @@ if ($("#compare")) {
     $(".sample").classList.toggle("old", !after)
     $("#before").setAttribute("aria-pressed", !after)
     $("#after").setAttribute("aria-pressed", after)
-    $(".sample h3").textContent = after ? "A good cut takes time." : "Welcome to our website"
+    $(".sample .minor").textContent = after ? "A good cut takes time." : "Welcome to our website"
     $(".sample p").textContent = after
       ? "Dublin 8 · Classic cut · €28 · 30 min"
       : "We offer a range of services. Visit our main page for more information."
@@ -333,6 +333,11 @@ if ($("#quote")) {
   $("#editBrief button").onclick = () => move(0, true)
   $("#example").addEventListener("click", () => fields[3].focus())
   window.addEventListener("popstate", ({ state }) => {
+    // A skip link is a focus change, not a wizard reset.
+    if (!state && location.hash === "#main") {
+      history.replaceState({ step: briefStep, revision }, "", location.href)
+      return
+    }
     if (state?.revision !== revision) return move(0, true)
     // Forward must respect the same prerequisites as Continue after edits.
     for (let i = 0; i < state.step; i++) {
@@ -340,6 +345,6 @@ if ($("#quote")) {
     }
     render(state.step)
   })
-  history.replaceState({ step: 0, revision }, "", location.pathname + location.search)
+  history.replaceState({ step: 0, revision }, "", location.pathname + location.search + (location.hash === "#main" ? "#main" : ""))
   render(0, false)
 }

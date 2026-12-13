@@ -1,4 +1,4 @@
-// Staged only. No configured endpoint or binding to the review form.
+// Imported only by the local test build. The public review form has no delivery binding.
 // Supply a fixed public form ID from the approved account, never from URL or user input.
 export function createDelivery(formId, transport = fetch) {
   if (!/^[a-z0-9]{8,32}$/.test(formId || "")) throw new Error("Missing or invalid form ID")
