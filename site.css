@@ -685,3 +685,27 @@ output:empty {display: none}
   .choices a:after {display:block; right:10px; top:10px}
   .choices a {padding-right:26px}
 }
+
+/* Navigation refinement: stable controls and comfortable anchor offsets. */
+html { scroll-behavior: smooth; scroll-padding-top: 108px; }
+header { position: sticky; top: 0; background: var(--paper); }
+header nav a { position: relative; }
+header nav a[aria-current="location"] { color: var(--rust); }
+header nav a[aria-current="location"]::after {
+  content: ""; position: absolute; bottom: -7px; left: 0; right: 0;
+  height: 2px; background: var(--orange);
+}
+.btn:hover, button:hover { transform: none; }
+.btn:active, button:active:not(:disabled) { transform: scale(.98); }
+.primary:hover { background: #e94b16; color: #161616; }
+.outline:hover { background: #efefeb; color: var(--ink); }
+@media (max-width: 820px) {
+  html { scroll-padding-top: 90px; }
+  header nav.open { border-bottom: 1px solid var(--line); }
+  header nav a + a { border-top: 1px solid var(--line); }
+  header nav a[aria-current="location"]::after { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .btn:active, button:active:not(:disabled) { transform: none; }
+}
