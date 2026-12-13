@@ -5,16 +5,21 @@ if (location.hostname !== "127.0.0.1") throw Error("Local test only")
 const form = document.querySelector("form")
 const send = document.querySelector("#sendTest")
 const message = document.querySelector("#deliveryStatus")
-const deliver = createDelivery("xkjbjlbz")
+// Single-use diagnostic. The server supplies a fresh, searchable reference.
+const reference = "UPCREST-QA-REFERENCE"
+const deliver = createDelivery("xkjbjlbz", (url, options) => {
+  const {name, email, business, description} = JSON.parse(options.body)
+  return fetch(url, {...options, body: JSON.stringify({name, email, business, message: description})})
+})
 const fields = [...form.querySelectorAll("input,select,textarea")]
-const fixture = ["Alex Sample","Fictional Studio","alex@example.com","Business automation",
-  "UPCREST-QA-7f19591 — fictional delivery check only. No reply or quote requested.",
-  "https://example.com","Test only",""]
+const fixture = ["Alex Sample","Fictional Studio","alex@example.com","Website repairs",
+  reference + " | Fictional website repair enquiry. Please check the appointment form layout. No reply required.",
+  "","",""]
 document.querySelector("#example").addEventListener("click", () => {
   fields.forEach((field,i) => { field.value = fixture[i] })
 })
 const messages = {
-  accepted:"Formspree accepted the test. Confirm receipt in the designated inbox.",
+  accepted:"HTTP acknowledgement only. Check Formspree submissions, spam and inbox separately.",
   "already-accepted":"This test has already been accepted.",
   limited:"Provider limit reached. Draft retained. Do not retry.",
   rejected:"Provider rejected this test. Check the configuration. Draft retained.",

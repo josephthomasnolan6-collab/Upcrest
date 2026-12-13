@@ -5,13 +5,15 @@ from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
 from functools import partial
 from threading import Thread
 from playwright.sync_api import sync_playwright
-import argparse, shutil, os
+import argparse, shutil, os, secrets, datetime
 
 root=Path(__file__).resolve().parents[1]
 endpoint="https://formspree.io/f/xkjbjlbz"
 parser=argparse.ArgumentParser()
 parser.add_argument("--provider",action="store_true")
 live=parser.parse_args().provider
+reference = "UPCREST-QA-" + secrets.token_hex(6).upper()
+print("PROVIDER" if live else "MOCK",reference,flush=True)
 
 class Quiet(SimpleHTTPRequestHandler):
     def log_message(self,*args): pass
@@ -20,6 +22,8 @@ with TemporaryDirectory() as folder, sync_playwright() as pw:
     dest=Path(folder)
     for name in ['site.js','site.css','mark.svg','type.woff2','_release/test-ui.mjs','_release/delivery.mjs']:
         shutil.copy(root/name,dest)
+    script=dest/'test-ui.mjs'
+    script.write_text(script.read_text().replace("UPCREST-QA-REFERENCE",reference))
     html=(root/'brief.html').read_text()
     assert "connect-src 'none'" in html and "form-action 'none'" in html
     html=html.replace("connect-src 'none'","connect-src "+endpoint)
@@ -44,7 +48,8 @@ with TemporaryDirectory() as folder, sync_playwright() as pw:
         req=route.request
         if req.url.startswith(origin+'/'): return route.continue_()
         assert req.url==endpoint and req.method=='POST'
-        assert req.post_data_json['email']=='alex@example.com' and 'UPCREST-QA' in req.post_data_json['description']
+        assert set(req.post_data_json)=={'name','business','email','message'}
+        assert req.post_data_json['email']=='alex@example.com' and reference in req.post_data_json['message']
         calls.append(req.url)
         assert len(calls)==1
         if scenario=='network': return route.abort()
@@ -54,7 +59,9 @@ with TemporaryDirectory() as folder, sync_playwright() as pw:
         p.on("request",lambda req:calls.append(req.url) if req.method=='POST' else None)
         p.on("requestfailed",lambda req: print("Network failure",req.failure))
         p.on("response",lambda r: print("Provider status",r.status) if r.url==endpoint else None)
-    for scenario,expected in ([(200,'accepted')] if live else [(400,'rejected'),(429,'limit'),(503,'unconfirmed'),('network','unconfirmed'),(200,'accepted')]):
+    if live:
+        print(datetime.datetime.now(datetime.timezone.utc).isoformat(),endpoint,flush=True)
+    for scenario,expected in ([(200,'acknowledgement')] if live else [(400,'rejected'),(429,'limit'),(503,'unconfirmed'),('network','unconfirmed'),(200,'acknowledgement')]):
         calls.clear()
         p.goto(origin+'/brief.html')
         p.click('#example')
@@ -66,7 +73,20 @@ with TemporaryDirectory() as folder, sync_playwright() as pw:
             p.click('#sendTest')
             assert not calls and 'Only' in p.inner_text('#deliveryStatus')
             p.eval_on_selector('#trap','f=>f.value=""')
-        p.eval_on_selector('#sendTest','b=>{b.click(); b.click()}')
+        if live:
+            with p.expect_response(lambda r:r.url==endpoint and r.request.method=='POST',timeout=16000) as captured:
+                p.click('#sendTest')
+            response=captured.value
+            print("POST",response.request.post_data_json,flush=True)
+            print("Transport",response.from_service_worker,{k:v for k,v in response.headers.items()
+                if k in ('date','content-type','cf-ray','x-request-id','server','via','x-cache')},flush=True)
+            try:
+                body=response.json()
+                print("Body keys",list(body),"ok",body.get("ok"),"errors",len(body.get("errors",[])),flush=True)
+            except ValueError:
+                print("Non-JSON response",flush=True)
+        else:
+            p.eval_on_selector('#sendTest','b=>{b.click(); b.click()}')
         p.wait_for_selector("form:not([inert])",timeout=16000)
         status=p.inner_text('#deliveryStatus')
         print("Provider" if live else scenario,status,flush=True)
