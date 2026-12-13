@@ -172,7 +172,7 @@ $("#example").onclick = () => {
     validate(field)
   })
   clearPreview()
-  fields[0].focus()
+  $("select").focus()
 }
 $("#editBrief button").onclick = () => fields[0].focus()
 
@@ -309,6 +309,7 @@ back.onclick = () => { briefStep--; renderBriefStep(true) }
 const originalSubmit = form.onsubmit
 form.onsubmit = e => {
   e.preventDefault()
+  if (briefStep < 2) { next.click(); return }
   const invalid = fields.find(f=>!validate(f))
   if (invalid) {
     briefStep = stepGroups.findIndex(g=>g.includes(fields.indexOf(invalid)))
@@ -317,7 +318,7 @@ form.onsubmit = e => {
   originalSubmit(e)
 }
 form.addEventListener("reset",()=>{briefStep=0;renderBriefStep()})
-$("#editBrief button").onclick = () => {briefStep=0;renderBriefStep(true)}
+$("#editBrief button").onclick = () => {clearPreview();briefStep=0;renderBriefStep(true)}
 $("#example").addEventListener("click",()=>renderBriefStep(true))
 all("[data-service]").forEach(a=>a.addEventListener("click",()=>{briefStep=0;renderBriefStep()}))
 renderBriefStep()
