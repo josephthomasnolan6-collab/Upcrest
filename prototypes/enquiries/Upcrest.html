@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en-IE"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-4EVIm761nx8uycoGxVOIYPSEh7Un5Cl6t4ksUVxzEdc='; style-src 'sha256-EmRrzC+KNnPc63pm3uvUXDpIv6+fdLpDwTR2MeYd9sg='; form-action 'none'; base-uri 'none'; connect-src 'none'">
+<title>Upcrest · Enquiries</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f4f7fb;color:#092443;font:15px/1.5 Arial,sans-serif}
+header,.panel,.metric,dialog{background:white;border:1px solid #dfe6ef;border-radius:17px}
+header{border-radius:0;border-width:0 0 1px}
+.wrap,main{width:min(1180px,93%);margin:auto}
+.flex,nav,.logo,button,.tag{display:flex;align-items:center;gap:10px}
+.flex{justify-content:space-between}
+.wrap{min-height:80px}
+.logo{font-size:27px;font-weight:750;letter-spacing:-1.6px}
+nav{background:#f1f5fa;padding:5px;border-radius:13px;gap:3px}
+button,input,textarea,select{font:inherit;color:inherit;border:1px solid #d9e1eb;background:white;border-radius:10px;padding:11px 14px;min-width:0}
+button{font-weight:bold;cursor:pointer;justify-content:center;min-height:44px}
+button:hover,.active{color:#104ecc;background:#edf4ff}
+nav button,.link{background:none;border:none;color:#53667d;font-size:14px}
+nav .active{background:white;box-shadow:0 1px 5px #163e6120;color:#1455cf}
+.primary{background:#1658df;color:white;border:0;padding:13px 20px}
+.primary:hover{background:#103ea0;color:white}
+main{padding:38px 0}
+h1,h2,p{margin:0}
+h1{font-size:clamp(29px,4vw,40px);letter-spacing:-1.7px;line-height:1.25}
+h2{font-size:19px;letter-spacing:-.55px}
+small,.muted,footer{font-size:13px;color:#586b83;font-weight:400}
+small{display:block;margin-top:3px}
+.eyebrow{font-size:11px;text-transform:uppercase;letter-spacing:1.6px;font-weight:bold;color:#1658df;margin-bottom:6px}
+.metrics,.layout,.fields{display:grid;gap:16px;margin:24px 0}
+.metrics{grid-template-columns:repeat(4,1fr)}
+.metric{justify-content:flex-start;padding:20px;gap:15px;text-align:left}
+.metric strong{display:block;font-size:28px;line-height:1.15}
+.metric.active{border-color:#1658df}
+.icon,.avatar{display:grid;place-items:center;width:44px;height:44px;border-radius:13px;flex-shrink:0}
+.s0{background:#e8f1ff;color:#154fbe}.s1{background:#fff2da;color:#874801}.s2{background:#efeaff;color:#6942bb}.s3{background:#dcf6ec;color:#06674d}
+.layout{grid-template-columns:minmax(0,1fr) 315px;align-items:start;gap:22px}
+.panel{overflow:hidden}
+.pad{padding:22px}
+.tools{display:flex;gap:10px;margin-top:16px}
+input,textarea,select{width:100%;margin-top:5px;font-weight:400}
+.tools>*{margin:0;font-size:14px}
+.tools select{width:auto;flex-shrink:0}
+.row{overflow-wrap:anywhere;display:grid;grid-template-columns:1.4fr 1.2fr 1fr 16px;width:100%;border:0;border-top:1px solid #e8edf4;border-radius:0;text-align:left;padding:17px 22px;font-size:14px}
+.head{background:#f7f9fc;padding-block:10px;color:#576981;font-size:12px}
+.person{display:flex;align-items:center;gap:11px;overflow-wrap:anywhere;min-width:0}
+.avatar{background:#eef2f8;color:#405675;font-size:12px;border-radius:50%;width:37px;height:37px}
+.tag{width:fit-content;border-radius:40px;padding:5px 10px;font-size:12px;font-weight:bold;gap:6px}
+.tag:before{content:'';width:6px;height:6px;background:currentColor;border-radius:50%}
+.reminder{width:100%;border:0;border-top:1px solid #e8edf4;border-radius:0;justify-content:space-between;text-align:left;font-size:14px;padding:18px 22px;overflow-wrap:anywhere}
+.late{color:#b43c28}.today{color:#1658df}
+footer{text-align:center;padding:0 15px 26px}
+dialog{padding:26px;width:min(94%,510px);color:inherit;max-height:92dvh;overflow-wrap:anywhere}
+dialog::backdrop{background:#06204060}
+.fields{grid-template-columns:1fr 1fr}
+label{display:block;font-size:14px;font-weight:bold;min-width:0}
+.full{grid-column:1/-1}
+.note{background:#edf4ff;color:#244a76;border-radius:12px;padding:16px;margin:16px 0;font-size:14px;white-space:pre-line;overflow-wrap:anywhere}
+form.panel{max-width:740px;margin:auto;padding:clamp(18px,4vw,38px)}
+details{margin:16px 0}summary{cursor:pointer;font-weight:bold}
+textarea{resize:vertical}
+[hidden]{display:none!important}
+:focus-visible{outline:3px solid #4785fe;outline-offset:2px}
+@media(max-width:930px){.layout{grid-template-columns:1fr}.metric{padding:13px;gap:9px}.wrap{flex-wrap:wrap;padding:12px 0}.metric .icon{width:34px;height:34px}}
+@media(max-width:680px){
+nav{order:3;width:100%}nav button{flex:1;padding:8px 4px}
+main{padding:22px 0}.metrics{grid-template-columns:1fr 1fr;gap:9px;margin:16px 0}.metric strong{font-size:23px}
+.row{grid-template-columns:1fr auto;padding:14px 12px;gap:4px}.row .person{grid-column:1;grid-row:1}.row .job{grid-column:1/-1;grid-row:2;margin-left:48px;font-weight:400;font-size:13px}.job small{display:inline;margin-left:6px}
+.row svg,.head{display:none}.pad,dialog{padding:16px}.tools{flex-wrap:wrap}.tools select{flex:1;padding-inline:8px}.primary{padding:11px 13px;font-size:14px}.fields{grid-template-columns:1fr}.eyebrow{letter-spacing:1px}.tag{padding:5px 8px}
+}
+</style>
+<header><div class="wrap flex"><div class="logo"><svg width="40" height="31" viewBox="0 0 44 33" fill="#1658df"><path d="M0 31 17 2l5 8-12 21zm15 0L29 7l15 24H34l-5-9-5 9z"/></svg>Upcrest</div>
+<nav><button id="dash">Dashboard</button><button id="customer">Customer form</button></nav>
+<button class="link" id="reset">Reset demo ↺</button></div></header>
+<main>
+<section id="board">
+<div class="flex"><div><div class="eyebrow">Trades workspace · Demo</div><h1>Enquiries</h1></div><button class="primary" id="add">＋ New enquiry</button></div>
+<div class="metrics" id="cards"></div>
+<div class="layout"><div class="panel">
+<div class="pad"><div class="flex"><h2>Job requests</h2><span class="muted" id="count" aria-live="polite"></span></div>
+<div class="tools"><input type="search" aria-label="Search enquiries" placeholder="Search name, area or job…" id="query"><select id="trade" aria-label="Filter trade"><option value="">All trades</option></select><select id="stage" aria-label="Filter status"><option value="">All statuses</option></select></div></div>
+<div class="row head"><span>Customer</span><span>Job type</span><span>Status</span></div>
+<div id="rows"></div></div>
+<aside class="panel"><div class="pad"><div class="flex"><h2>Follow-ups</h2><b id="due" class="tag s1"></b></div><small>Next actions, earliest first</small></div><div id="queue"></div></aside></div>
+</section>
+<form class="panel" id="request" autocomplete="off" hidden>
+<div class="eyebrow" id="brand"></div><h1>Request a quote</h1>
+<p class="note">Demo only. Use fictional details. Nothing is sent or booked. This form is for non-emergency work.</p>
+<div class="fields">
+<label>Trade<select name="trade"></select></label><label>Service<select name="service"></select></label>
+<label>Name<input name="person" required maxlength="55" pattern=".*\S.*"></label>
+<label>Demo email<input name="email" type="email" placeholder="alex@example.com" required maxlength="90" pattern="[^@\s]+@example\.com" title="Use a fictional address ending in @example.com"><small>Use @example.com only</small></label>
+<label>Town or area<input name="area" required maxlength="45" pattern=".*\S.*"></label>
+<label>Property<select name="property"><option>House</option><option>Apartment</option><option>Business</option></select></label>
+<label>When do you need the work?<select name="timing"><option>Flexible</option><option>This week</option><option>This month</option></select></label>
+<label>Preferred contact time<select name="window"><option>Any time</option><option>Morning</option><option>Afternoon</option></select></label>
+<label class="full">What work do you need?<textarea name="description" rows="3" maxlength="700" required placeholder="Include the location within the property and the scope of work."></textarea></label>
+</div><div class="flex"><button type="button" class="link" id="sample">Fill example</button><button class="primary">Submit demo request →</button></div>
+</form>
+</main><footer id="notice"></footer>
+<dialog id="modal" aria-labelledby="heading"><div class="flex"><h2 id="heading"></h2><button aria-label="Close" id="close">×</button></div><div id="body"></div></dialog>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const stages=['New','Contacted','Booked','Completed'];
+const trades={
+ Electrical:['Westline Electrical','EV charger','Lighting','Extra sockets','Other electrical'],
+ Plumbing:['Bayview Plumbing','Tap replacement','Bathroom fit-out','Pipe repair','Other plumbing'],
+ Carpentry:['Larch Carpentry','Shelving','Door fitting','Other carpentry'],
+ Other:['Harbour Home Services','General repairs','Other work']
+};
+const icons=['M3 5h18v14H3z M3 13h5l2 3h4l2-3h5','M4 4h16v13H9l-5 4z M8 9h8 M8 13h5','M3 5h18v16H3z M3 10h18 M8 3v4 M16 3v4','M4 12l5 5L20 6'];
+const svg=d=>'<svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="'+d+'"/></svg>';
+const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+function day(offset=0){
+ const d=new Date();d.setDate(d.getDate()+offset);
+ return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')
+}
+const dateLabel=d=>d===day()?'Today':d===day(1)?'Tomorrow':new Date(d+'T12:00').toLocaleDateString('en-IE',{day:'numeric',month:'short',year:d.slice(0,4)!==day().slice(0,4)?'numeric':undefined});
+const options=(list,current)=>list.map(x=>'<option '+(x===current?'selected':'')+'>'+x+'</option>').join('');
+const form=$('request'),f=form.elements;
+$('trade').innerHTML+=f.trade.innerHTML=options(Object.keys(trades));
+$('stage').innerHTML+=options(stages);
+function service(){const [brand,...list]=trades[f.trade.value];$('brand').textContent=brand;f.service.innerHTML=options(list)}
+f.trade.onchange=service;service();
+function seed(){
+ return [
+ ['Nora Kelly','Salthill','Electrical',1,0,0,'Charger for a driveway beside the house.'],
+ ['Cian Ward','Oranmore','Plumbing',1,0,1,'Replace a kitchen mixer tap.'],
+ ['Maeve Byrne','Renmore','Carpentry',1,1,-1,'Two fitted shelves in the alcove.'],
+ ['Liam Hayes','Barna','Electrical',2,2,2,'Install three pendants in the kitchen.'],
+ ['Eva Walsh','Galway City','Plumbing',2,1,0,'Quote for a new downstairs bathroom.'],
+ ['Finn Ryan','Claregalway','Electrical',3,3,null,'Two extra sockets for the home office.'],
+ ['Ava Quinn','Knocknacarra','Other',1,2,4,'Repair the garden gate.']
+ ].map(([person,area,trade,n,status,delta,description],i)=>({person,area,trade,service:trades[trade][n],status:stages[status],due:delta===null?'':day(delta),description,id:107-i,email:person.split(' ')[0].toLowerCase()+'@example.com',property:'House',timing:'Flexible',window:'Morning',received:day(-i),notes:''}))
+}
+const key='upcrest-demo-v1';
+let jobs=seed();
+try{const data=JSON.parse(sessionStorage.getItem(key));if(Array.isArray(data)&&data.length&&data.every(j=>Number.isSafeInteger(j.id)&&stages.includes(j.status)&&Object.hasOwn(trades,j.trade)&&typeof j.person==='string'&&typeof j.due==='string'))jobs=data}catch{}
+function save(){
+ let mode='Demo data stays in this tab for this session.';
+ try{sessionStorage.setItem(key,JSON.stringify(jobs))}catch{mode='Storage unavailable. Changes last until reload.'}
+ $('notice').textContent=mode+' No emails are sent. Reminders appear here only.'
+}
+function render(){
+ $('cards').innerHTML=stages.map((s,i)=>'<button aria-pressed="'+($('stage').value===s)+'" class="metric '+($('stage').value===s?'active':'')+'" data-filter="'+s+'"><span class="icon s'+i+'">'+svg(icons[i])+'</span><span><strong>'+jobs.filter(j=>j.status===s).length+'</strong><small>'+s+'</small></span></button>').join('');
+ const filtered=jobs.filter(j=>(!$('stage').value||j.status===$('stage').value)&&(!$('trade').value||j.trade===$('trade').value)&&Object.values(j).join(' ').toLowerCase().includes($('query').value.trim().toLowerCase()));
+ $('count').textContent=filtered.length+' of '+jobs.length;
+ $('rows').innerHTML=filtered.map(j=>'<button class="row" data-id="'+j.id+'"><span class="person"><span class="avatar">'+esc(j.person.split(/\s+/).slice(0,2).map(p=>p[0]).join('').toUpperCase())+'</span><span>'+esc(j.person)+'<small>'+esc(j.area)+'</small></span></span><span class="job">'+esc(j.service)+'<small>'+esc(j.trade)+'</small></span><span class="tag s'+stages.indexOf(j.status)+'">'+j.status+'</span>'+svg('M9 6l6 6-6 6')+'</button>').join('')||'<div class="pad">No matching requests.<button class="link" id="clear">Clear filters</button></div>';
+ const queue=jobs.filter(j=>j.status!=='Completed'&&j.due).sort((a,b)=>a.due.localeCompare(b.due));
+ $('due').textContent=queue.filter(j=>j.due<=day()).length+' due';
+ $('queue').innerHTML=queue.map(j=>'<button class="reminder" data-id="'+j.id+'"><span>'+esc(j.person)+'<small>'+({New:'First reply',Contacted:'Follow up',Booked:'Check booking'})[j.status]+'</small></span><small class="'+(j.due<day()?'late':j.due===day()?'today':'')+'">'+(j.due<day()?'Overdue · ':'')+esc(dateLabel(j.due))+'</small></button>').join('')||'<p class="pad">All caught up.</p>'
+}
+function clearFilters(){for(const id of ['query','stage','trade'])$(id).value='';render()}
+function view(customer){
+ $('board').hidden=customer;form.hidden=!customer;
+ $('dash').classList.toggle('active',!customer);$('customer').classList.toggle('active',customer);window.scrollTo(0,0)
+}
+$('dash').onclick=()=>view(false);$('customer').onclick=$('add').onclick=()=>view(true);
+for(const id of ['query','stage','trade'])$(id).oninput=render;
+const modal=$('modal');
+$('close').onclick=()=>modal.close();
+function show(title,html){$('heading').textContent=title;$('body').innerHTML=html;modal.showModal();modal.scrollTop=0}
+function preview(j){return '<div class="note">'+esc('To: '+j.email+'\n\nHi '+j.person.split(' ')[0]+',\n\nThanks for your '+j.service.toLowerCase()+' enquiry in '+j.area+'. We’ve received your request (#'+j.id+') and will email you to discuss the details. This is not a confirmed booking.\n\n'+trades[j.trade][0])+'</div>'}
+function openJob(j){
+ show('Request #'+j.id,'<h2>'+esc(j.person)+'</h2><p>'+esc(j.email)+' · '+esc(j.window)+'</p><small>Received '+esc(j.received)+' · '+esc(trades[j.trade][0])+'</small><div class="note">'+esc([j.service,j.area,j.property,j.timing].join(' · ')+'\n'+j.description)+'</div><details><summary>Acknowledgement preview · unsent</summary>'+preview(j)+'</details><form id="edit"><div class="fields"><label>Status<select id="status">'+options(stages,j.status)+'</select></label><label>Follow-up date<input type="date" id="date"></label><label class="full">Job notes<textarea id="notes" maxlength="800" rows="3"></textarea></label></div><div class="flex"><button type="button" id="later">Remind tomorrow</button><button class="primary">Save changes</button></div></form>');
+ $('notes').value=j.notes;$('date').value=j.due;
+ function sync(){
+ const s=$('status').value,done=s==='Completed';
+ $('later').disabled=$('date').disabled=done;$('date').required=!done;
+ $('date').value=done?'':s===j.status?j.due:day(s==='New'?0:1)
+ }
+ sync();$('status').onchange=sync;$('later').onclick=()=>{$('date').value=day(1)};
+ $('edit').onsubmit=e=>{e.preventDefault();Object.assign(j,{status:$('status').value,due:$('date').value,notes:$('notes').value});save();modal.close();render()}
+}
+$('board').onclick=e=>{
+ const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.id)openJob(jobs.find(j=>j.id===Number(b.dataset.id)));
+ if(b.dataset.filter){$('stage').value=$('stage').value===b.dataset.filter?'':b.dataset.filter;render()}
+ if(b.id==='clear')clearFilters()
+};
+$('sample').onclick=()=>{f.person.value='Alex Flynn';f.email.value='alex@example.com';f.area.value='Galway';f.description.value='Please quote for '+f.service.value.toLowerCase()+' at my home. I can arrange a visit next week.';f.description.setCustomValidity('')};
+f.description.oninput=()=>f.description.setCustomValidity('');
+form.onsubmit=e=>{
+ e.preventDefault();
+ if(!f.description.value.trim()){f.description.setCustomValidity('Describe the work first.');f.description.reportValidity();return}
+ const j=Object.fromEntries([...new FormData(form)].map(([k,v])=>[k,v.trim()]));
+ Object.assign(j,{id:jobs[0].id+1,status:'New',due:day(),received:day(),notes:''});
+ jobs.unshift(j);save();clearFilters();form.reset();service();view(false);
+ show('Acknowledgement preview','<p>Demo request saved. No email was sent.</p>'+preview(j)+'<button class="primary" id="review">View request #'+j.id+'</button>');
+ $('review').onclick=()=>{modal.close();openJob(j)}
+};
+$('reset').onclick=()=>{show('Reset demo?','<p class="note">Replace all edits and requests in this tab with the original fictional jobs?</p><button class="primary" id="confirm">Reset demo</button>');$('confirm').onclick=()=>{jobs=seed();form.reset();f.description.setCustomValidity('');service();save();clearFilters();view(false);modal.close()}};
+save();render();view(false);
+let today=day();setInterval(()=>{if(day()!==today){today=day();render()}},30000)
+</script></html>
