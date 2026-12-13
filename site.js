@@ -253,12 +253,12 @@ window.addEventListener("hashchange", followSection)
 
  // Keep the main navigation aligned with the visible section.
 const navLinks = all("header nav a")
-const navSections = navLinks.map(a => a.hash ? $(a.hash) : a.pathname.endsWith("/services.html") ? $("#services") : null).filter(Boolean)
+const navSections = navLinks.map(a => a.hash ? $(a.hash) : a.pathname.endsWith("/services.html") ? $("#services") : a.pathname.endsWith("/demos.html") ? $("#work") : null).filter(Boolean)
 function updateNavigation() {
   const offset = $("header").getBoundingClientRect().height + 32
   const current = navSections.filter(section => section.getBoundingClientRect().top <= offset).at(-1)
   navLinks.forEach(a => {
-    if (current && (a.hash === "#" + current.id || (current.id === "services" && a.pathname.endsWith("/services.html"))) && $("#quote").getBoundingClientRect().top > offset) a.setAttribute("aria-current", "location")
+    if (current && (a.hash === "#" + current.id || ((current.id === "services" && a.pathname.endsWith("/services.html")) || (current.id === "work" && a.pathname.endsWith("/demos.html")))) && $("#quote").getBoundingClientRect().top > offset) a.setAttribute("aria-current", "location")
     else a.removeAttribute("aria-current")
   })
 }
