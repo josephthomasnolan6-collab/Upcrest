@@ -37,6 +37,7 @@ function showDemo() {
   $(".panel").scrollIntoView({ block: "start" })
 }
 window.addEventListener("hashchange", showDemo)
+all(".choices a").forEach(a => a.addEventListener("click", () => { if (a.hash && a.pathname === location.pathname && a.hash === location.hash) showDemo() }))
 $(".choices a").setAttribute("aria-current", "true")
 showDemo()
 
@@ -319,6 +320,6 @@ form.onsubmit = e => {
 }
 form.addEventListener("reset",()=>{briefStep=0;renderBriefStep()})
 $("#editBrief button").onclick = () => {clearPreview();briefStep=0;renderBriefStep(true)}
-$("#example").addEventListener("click",()=>renderBriefStep(true))
+$("#example").addEventListener("click",()=>{briefStep=0;renderBriefStep(true)})
 all("[data-service]").forEach(a=>a.addEventListener("click",()=>{briefStep=0;renderBriefStep()}))
 renderBriefStep()
