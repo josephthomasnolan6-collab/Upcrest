@@ -273,3 +273,51 @@ window.addEventListener("scroll", () => {
 window.addEventListener("resize", updateNavigation)
 window.addEventListener("hashchange", updateNavigation)
 updateNavigation()
+
+ // Progressive enhancement: guide the existing fictional brief without changing its validation.
+const stepGroups = [[3],[4,5],[6,7,0,1,2]]
+const stepNames = ["Choose a service","Describe the problem","Project details"]
+let briefStep = 0
+const stepHeading = document.createElement("h3")
+stepHeading.className = "wide"
+stepHeading.tabIndex = -1
+stepHeading.setAttribute("aria-live","polite")
+const controls = document.createElement("div")
+controls.className = "wide actions"
+const back = document.createElement("button"), next = document.createElement("button")
+back.type = next.type = "button"
+back.textContent = "Back"
+next.textContent = "Continue"
+controls.append(back,next)
+form.prepend(stepHeading)
+const submitRow = $("form .primary").parentElement
+submitRow.before(controls)
+function renderBriefStep(focus = false) {
+  stepHeading.textContent = "Step " + (briefStep+1) + " of 3 · " + stepNames[briefStep]
+  fields.forEach((f,i) => { f.parentElement.hidden = !stepGroups[briefStep].includes(i) })
+  back.hidden = briefStep === 0
+  next.hidden = briefStep === 2
+  submitRow.hidden = briefStep !== 2
+  if (focus) stepHeading.focus()
+}
+next.onclick = () => {
+  const invalid = stepGroups[briefStep].map(i=>fields[i]).filter(f=>!validate(f))
+  if (invalid.length) { invalid[0].focus(); return }
+  briefStep++; renderBriefStep(true)
+}
+back.onclick = () => { briefStep--; renderBriefStep(true) }
+const originalSubmit = form.onsubmit
+form.onsubmit = e => {
+  e.preventDefault()
+  const invalid = fields.find(f=>!validate(f))
+  if (invalid) {
+    briefStep = stepGroups.findIndex(g=>g.includes(fields.indexOf(invalid)))
+    renderBriefStep()
+  }
+  originalSubmit(e)
+}
+form.addEventListener("reset",()=>{briefStep=0;renderBriefStep()})
+$("#editBrief button").onclick = () => {briefStep=0;renderBriefStep(true)}
+$("#example").addEventListener("click",()=>renderBriefStep(true))
+all("[data-service]").forEach(a=>a.addEventListener("click",()=>{briefStep=0;renderBriefStep()}))
+renderBriefStep()
