@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en-IE">
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta property="og:title" content="Upcrest · Website concepts" /><meta
+    property="og:description"
+    content="Explore three fictional Irish service websites."
+  /><title>Harlow Barber Club — Upcrest demo</title>
+  <meta
+    name="description"
+    content="Try a job planner, booking preview or planting guide with fictional Irish businesses."
+  /><link rel="icon" href="mark.svg" /><link rel="stylesheet" href="concepts.css" />
+  <body>
+    <article role="main" class="demo barber" id="barber">
+      <div class="banner">
+        <a href="demos.html">← All demos</a> &nbsp; / &nbsp; <a href="services.html">Services</a> &nbsp; /
+        &nbsp; <a href="brief.html?brief=5">Start a brief</a> &nbsp; / &nbsp; Fictional demo · Offline
+      </div>
+      <div class="row">
+        <strong>Harlow Barber Club</strong><a href="#barber-plan" class="btn">Choose a cut</a>
+      </div>
+      <section class="split">
+        <div>
+          <div class="eyebrow">Dublin 8 · Barbershop</div>
+          <h1>A good cut takes time.</h1>
+          <p>Choose a cut, see the price and try a sample appointment at our neighbourhood barbershop.</p>
+          <div class="actions"><a class="btn" href="#barber-plan">Choose a cut</a></div>
+        </div>
+        <svg viewBox="0 0 400 460" aria-hidden="true">
+          <defs>
+            <clipPath id="tube2"><rect x="151" y="144" width="98" height="167" /></clipPath>
+            <linearGradient id="glass2">
+              <stop stop-color="#200421" stop-opacity=".45" />
+              <stop offset=".35" stop-color="#fff" stop-opacity=".4" />
+              <stop offset=".54" stop-color="#fff" stop-opacity="0" />
+              <stop offset="1" stop-color="#200421" stop-opacity=".45" />
+            </linearGradient>
+          </defs>
+          <circle cx="200" cy="230" r="143" fill="none" stroke="#ffbf77" />
+          <circle
+            cx="200"
+            cy="230"
+            r="135"
+            fill="none"
+            stroke="#ffbf77"
+            stroke-dasharray="2 7"
+            stroke-width="8"
+          />
+          <path
+            d="M97 202l6 22 17 6-17 5-6 22-6-22-17-5 17-6zm206 0 6 22 17 6-17 5-6 22-6-22-17-5 17-6z"
+            fill="#ffbf77"
+          />
+          <rect x="151" y="144" width="98" height="167" fill="#fff1d5" />
+          <g clip-path="url(#tube2)">
+            <path d="M140 150l120-72" stroke="#bd3434" stroke-width="20" />
+            <path d="M140 192l120-72" stroke="#163155" stroke-width="20" />
+            <path d="M140 234l120-72" stroke="#bd3434" stroke-width="20" />
+            <path d="M140 276l120-72" stroke="#163155" stroke-width="20" />
+            <path d="M140 318l120-72" stroke="#bd3434" stroke-width="20" />
+            <path d="M140 360l120-72" stroke="#163155" stroke-width="20" />
+            <path d="M140 402l120-72" stroke="#bd3434" stroke-width="20" />
+          </g>
+          <rect x="151" y="144" width="98" height="167" fill="url(#glass2)" />
+          <g fill="#ffc37d" stroke="#401522" stroke-width="4">
+            <circle cx="200" cy="120" r="37" />
+            <circle cx="200" cy="340" r="37" />
+            <rect x="136" y="130" width="128" height="22" rx="10" />
+            <rect x="136" y="308" width="128" height="22" rx="10" />
+          </g>
+        </svg>
+      </section>
+      <section>
+        <h2>The price list</h2>
+        <details>
+          <summary>Classic cut<span>€28</span></summary>
+          <p>A tailored cut with a wash and finish.</p>
+        </details>
+        <details>
+          <summary>Skin fade<span>€32</span></summary>
+          <p>A close fade with a scissor finish on top.</p>
+        </details>
+        <details>
+          <summary>Cut & beard<span>€40</span></summary>
+          <p>A haircut with beard shaping and a hot towel.</p>
+        </details>
+      </section>
+      <section id="barber-plan" class="split">
+        <div>
+          <h2>Try a booking</h2>
+          <p>Choose a service and sample slot to see the duration and price.</p>
+        </div>
+        <form data-demo="1">
+          <label
+            >Service<select>
+              <option>Classic cut</option>
+              <option>Skin fade</option>
+              <option>Cut & beard</option>
+            </select></label
+          ><label
+            >Sample appointment<select>
+              <option>Tuesday · 10:00</option>
+              <option>Wednesday · 14:30</option>
+              <option>Friday · 16:00</option>
+            </select></label
+          >
+          <button class="btn">Preview booking</button><output aria-live="polite"></output>
+        </form>
+      </section>
+      <div class="row">
+        <strong>Harlow Barber Club</strong><a href="brief.html?brief=5">Start a similar brief →</a>
+      </div>
+    </article>
+    <script src="concepts.js"></script>
+  </body>
+</html>

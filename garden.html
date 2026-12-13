@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en-IE">
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta property="og:title" content="Upcrest · Website concepts" /><meta
+    property="og:description"
+    content="Explore three fictional Irish service websites."
+  /><title>Alder & Fern — Upcrest demo</title>
+  <meta
+    name="description"
+    content="Try a job planner, booking preview or planting guide with fictional Irish businesses."
+  /><link rel="icon" href="mark.svg" /><link rel="stylesheet" href="concepts.css" />
+  <body>
+    <article role="main" class="demo garden" id="garden">
+      <div class="banner">
+        <a href="demos.html">← All demos</a> &nbsp; / &nbsp; <a href="services.html">Services</a> &nbsp; /
+        &nbsp; <a href="brief.html?brief=7">Start a brief</a> &nbsp; / &nbsp; Fictional demo · Offline
+      </div>
+      <div class="row">
+        <strong>Alder & Fern</strong><a href="#garden-plan" class="btn">Find your style</a>
+      </div>
+      <section class="split">
+        <div>
+          <div class="eyebrow">Garden design · Cork</div>
+          <h1>Room to grow.</h1>
+          <p>
+            A quiet corner for a morning coffee or a garden the whole family can use. Find a design that fits
+            your space.
+          </p>
+          <div class="actions"><a class="btn" href="#garden-plan">Find your style</a></div>
+        </div>
+        <svg viewBox="0 0 400 460" aria-hidden="true">
+          <defs>
+            <clipPath id="arch2"><path d="M65 361V223a135 135 0 0 1 270 0v138z" /></clipPath>
+          </defs>
+          <g clip-path="url(#arch2)">
+            <rect width="400" height="400" fill="#fdf2d3" />
+            <circle cx="226" cy="170" r="46" fill="#eda746" />
+            <path d="M0 302Q190 179 400 193V400H0" fill="#90aa68" />
+            <path d="M0 220Q200 218 400 330V400H0" fill="#4a845a" />
+            <path d="M0 390Q180 258 400 241V400H0" fill="#1e5b46" />
+            <path d="M100 361Q146 305 323 256Q187 312 170 361" fill="#d2d782" />
+            <g fill="#0c382c">
+              <ellipse cx="124" cy="198" rx="15" ry="78" />
+              <ellipse cx="162" cy="216" rx="12" ry="62" />
+              <ellipse cx="293" cy="225" rx="12" ry="72" />
+            </g>
+          </g>
+        </svg>
+      </section>
+      <section>
+        <h2>Our services</h2>
+        <details>
+          <summary>Planting</summary>
+          <p>Layered borders for year-round interest.</p>
+        </details>
+        <details>
+          <summary>Garden design</summary>
+          <p>A plan for paths, seating and planting that fits your garden.</p>
+        </details>
+        <details>
+          <summary>Patios</summary>
+          <p>Outdoor dining spaces in natural stone.</p>
+        </details>
+      </section>
+      <section id="garden-plan" class="split">
+        <div>
+          <h2>Your garden style</h2>
+          <p>Pick a priority and the light conditions for a planting idea.</p>
+        </div>
+        <form data-demo="2">
+          <label
+            >Priority<select>
+              <option>Low maintenance</option>
+              <option>Wildlife</option>
+              <option>Privacy</option>
+            </select></label
+          ><label
+            >Light<select>
+              <option>Sunny</option>
+              <option>Part shade</option>
+              <option>Mostly shade</option>
+            </select></label
+          >
+          <button class="btn">Show garden idea</button><output aria-live="polite"></output>
+        </form>
+      </section>
+      <div class="row">
+        <strong>Alder & Fern</strong><a href="brief.html?brief=7">Start a similar brief →</a>
+      </div>
+    </article>
+    <script src="concepts.js"></script>
+  </body>
+</html>

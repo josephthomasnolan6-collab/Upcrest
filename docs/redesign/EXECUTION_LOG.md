@@ -33,3 +33,9 @@ Captured full pages for a833cfa, 7da8ec9 and this revision at 1440 and 390. The 
 Repeated qa.py at all seven widths, trades.py at four widths and links.py for 21 destinations. axe-core reported zero violations on five initial views. The owner tour exercised a new order, duplicate, recovery, cleanup, comparison, three concept outputs, trade intake and reminder, all three concept handoffs and the dashboard handoff, invalid draft, sample, edit and clear. Captured 23 states plus desktop and mobile comparison pages. No inbox or live provider tests. Preview files live separately from the branch in /workspace/shared/owner and the preview server mounts them at /owner/.
 
 Judgement after fixes, out of ten, with no observed conversion data. Appearance 8, originality 7, trust 6, commercial credibility 6, mobile 8, navigation 8, clarity 8, conversion 4, technical quality 8, positioning 6. The absence of a delivery channel, verified trading identity and genuine case evidence constrains readiness. Do not invent proof.
+
+## 2026-12-13 · Multi-page navigation
+Fast-forwarded to 7d4220c. Reused the eight service pages, gallery, concept artwork and brief logic. Split all seven demos into individual URLs, added process, FAQ and brief pages, legacy redirects and a modal drawer. No commercial opportunity records or AGENTS.md present in this checkout. No production changes.
+## Multi-page review after 7d4220c
+
+Chromium on the local /Upcrest/ mount passed docs/redesign/navigation.py at 375 and 1440 widths. Covered page loading and overflow, mobile menu and Escape, gallery, demo actions, legacy routes, preselection, wizard validation, history and draft preview. docs/redesign/links.py resolved 60 destinations including fragments and queries. No real device or delivery test. Submission is disabled. Prior environment and single-page QA notes above are historical.

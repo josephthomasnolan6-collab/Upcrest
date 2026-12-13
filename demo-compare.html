@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'"
+    />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Website redesign — Upcrest</title>
+    <meta
+      name="description"
+      content="Website redesign · Explore Upcrest digital services and fictional demonstrations."
+    />
+    <meta property="og:title" content="Website redesign" />
+    <meta property="og:type" content="website" />
+    <meta
+      property="og:description"
+      content="Website redesign · Explore Upcrest digital services and fictional demonstrations."
+    />
+    <link rel="icon" href="mark.svg" />
+    <link rel="preload" href="type.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="site.css" />
+    <script defer src="site.js"></script>
+  </head>
+  <body id="top">
+    <a class="skip" href="#main">Skip to content</a>
+    <header>
+      <div class="wrap bar">
+        <a class="brand" href="index.html"><img src="mark.svg" width="40" height="34" alt="" />Upcrest</a>
+        <nav id="links">
+          <a href="services.html">Services</a><a aria-current="page" href="demos.html">Demos</a
+          ><a href="process.html">How it works</a><a href="faq.html">FAQs</a>
+        </nav>
+        <a class="btn" href="brief.html">Start a brief <i aria-hidden="true"></i></a>
+        <button
+          id="menu"
+          aria-label="Menu"
+          aria-controls="drawer"
+          aria-expanded="false"
+          aria-haspopup="dialog"
+        >
+          <span></span><span></span>
+        </button>
+      </div>
+    </header>
+    <dialog id="drawer" aria-label="Navigation">
+      <div class="bar">
+        <a class="brand" href="index.html"><img src="mark.svg" width="32" alt="" />Upcrest</a
+        ><button autofocus aria-label="Close menu">×</button>
+      </div>
+      <nav></nav>
+      <a class="btn primary" href="brief.html">Start a brief →</a>
+    </dialog>
+    <main id="main">
+      <div class="wrap standalone">
+        <a class="textLink" href="demos.html">← All demos</a>
+        <div class="panel">
+          <article id="compare">
+            <div class="tag">Fictional website</div>
+            <h1>Make booking easier</h1>
+            <div class="actions">
+              <button aria-pressed="false" id="before">Before</button
+              ><button aria-pressed="true" id="after">After</button>
+            </div>
+            <div class="sample">
+              <b>Harlow Barber Club</b>
+              <h3>A good cut takes time.</h3>
+              <p>Dublin 8 · Classic cut · €28 · 30 min</p>
+              <a class="btn" href="barber.html#barber-plan">Choose a time <i aria-hidden="true"></i></a>
+            </div>
+            <p id="reason" role="status">
+              A visible price, duration and direct route to available slots remove guesswork.
+            </p>
+            <a class="textLink" href="brief.html?brief=2">Improve my website →</a>
+          </article>
+        </div>
+        <small>Fictional data · Local simulation only</small>
+      </div>
+    </main>
+    <footer class="wrap bar">
+      <a class="brand" href="index.html"><img src="mark.svg" width="32" alt="" />Upcrest</a
+      ><a href="faq.html#data">Privacy</a><a href="demos.html">Demos →</a>
+    </footer>
+  </body>
+</html>

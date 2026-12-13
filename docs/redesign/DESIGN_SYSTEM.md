@@ -19,3 +19,5 @@ Use disclosures for service details. Use verbs and a specific outcome for action
 Preserve visible keyboard focus and the skip link. Follow system reduced motion preferences. Do not rely on colour alone for errors, ledger status or stage. Keep the hero animation limited to its entrance.
 
 For review builds use “Start a brief” and “Try the demos”. Keep the active example connected to its matching service. On mobile bring completed drafts into focus, show the unsent state as text and preserve an explicit edit route. Use fictional autofill only in review builds.
+
+Use normal relative page links for navigation. The mobile menu uses a native modal drawer with Escape dismissal. Keep the hero, crest and concept artwork. The brief exposes its current step as text and a progress bar. Store only the step number in history.

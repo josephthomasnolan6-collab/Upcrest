@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'"
+    />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Frequently asked questions — Upcrest</title>
+    <meta
+      name="description"
+      content="Frequently asked questions · Explore Upcrest digital services and fictional demonstrations."
+    />
+    <meta property="og:title" content="Frequently asked questions" />
+    <meta property="og:type" content="website" />
+    <meta
+      property="og:description"
+      content="Frequently asked questions · Explore Upcrest digital services and fictional demonstrations."
+    />
+    <link rel="icon" href="mark.svg" />
+    <link rel="preload" href="type.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="site.css" />
+    <script defer src="site.js"></script>
+  </head>
+  <body id="top">
+    <a class="skip" href="#main">Skip to content</a>
+    <header>
+      <div class="wrap bar">
+        <a class="brand" href="index.html"><img src="mark.svg" width="40" height="34" alt="" />Upcrest</a>
+        <nav id="links">
+          <a href="services.html">Services</a><a href="demos.html">Demos</a
+          ><a href="process.html">How it works</a><a aria-current="page" href="faq.html">FAQs</a>
+        </nav>
+        <a class="btn" href="brief.html">Start a brief <i aria-hidden="true"></i></a>
+        <button
+          id="menu"
+          aria-label="Menu"
+          aria-controls="drawer"
+          aria-expanded="false"
+          aria-haspopup="dialog"
+        >
+          <span></span><span></span>
+        </button>
+      </div>
+    </header>
+    <dialog id="drawer" aria-label="Navigation">
+      <div class="bar">
+        <a class="brand" href="index.html"><img src="mark.svg" width="32" alt="" />Upcrest</a
+        ><button autofocus aria-label="Close menu">×</button>
+      </div>
+      <nav></nav>
+      <a class="btn primary" href="brief.html">Start a brief →</a>
+    </dialog>
+    <main id="main">
+      <section id="faq">
+        <div class="wrap split">
+          <div>
+            <div class="tag">FAQs</div>
+            <h1>Good to know.</h1>
+          </div>
+          <div>
+            <details>
+              <summary>How much will my project cost?</summary>
+              <p>
+                Initial quotes are free. We price each job based on investigation, build time, testing and
+                handover. Any paid discovery, licences or recurring costs need separate approval.
+              </p>
+            </details>
+            <details>
+              <summary>Can you work with my current setup?</summary>
+              <p>
+                Often, yes. Tell us which platform or tools you use. We check supported connections,
+                permissions and plan limits before recommending a change.
+              </p>
+            </details>
+            <details>
+              <summary>What if I only need a small fix?</summary>
+              <p>
+                Describe the fault and the steps that trigger it. We can scope a single repair and explain
+                what testing is included.
+              </p>
+            </details>
+            <details>
+              <summary>Can we work together remotely?</summary>
+              <p>
+                Yes. We can review a brief in English and agree on a timezone, currency and review schedule
+                before starting.
+              </p>
+            </details>
+            <details>
+              <summary>Are these client projects?</summary>
+              <p>
+                All examples are fictional. They demonstrate specific interactions and logic. Live
+                integrations require separate configuration and testing.
+              </p>
+            </details>
+            <details id="data">
+              <summary>How do you handle data?</summary>
+              <p>
+                This preview has no analytics or submission endpoint. The enquiry dashboard stores fictional
+                examples in session storage. The hosting provider may log page requests. Use sample
+                information only. For real projects we agree on minimum access, retention and deletion before
+                handling data.
+              </p>
+            </details>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer class="wrap bar">
+      <a class="brand" href="index.html"><img src="mark.svg" width="32" alt="" />Upcrest</a
+      ><a href="faq.html#data">Privacy</a><a href="demos.html">Demos →</a>
+    </footer>
+  </body>
+</html>

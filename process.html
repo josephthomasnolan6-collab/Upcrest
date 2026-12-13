@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'"
+    />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>How it works — Upcrest</title>
+    <meta
+      name="description"
+      content="How it works · Explore Upcrest digital services and fictional demonstrations."
+    />
+    <meta property="og:title" content="How it works" />
+    <meta property="og:type" content="website" />
+    <meta
+      property="og:description"
+      content="How it works · Explore Upcrest digital services and fictional demonstrations."
+    />
+    <link rel="icon" href="mark.svg" />
+    <link rel="preload" href="type.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="site.css" />
+    <script defer src="site.js"></script>
+  </head>
+  <body id="top">
+    <a class="skip" href="#main">Skip to content</a>
+    <header>
+      <div class="wrap bar">
+        <a class="brand" href="index.html"><img src="mark.svg" width="40" height="34" alt="" />Upcrest</a>
+        <nav id="links">
+          <a href="services.html">Services</a><a href="demos.html">Demos</a
+          ><a aria-current="page" href="process.html">How it works</a><a href="faq.html">FAQs</a>
+        </nav>
+        <a class="btn" href="brief.html">Start a brief <i aria-hidden="true"></i></a>
+        <button
+          id="menu"
+          aria-label="Menu"
+          aria-controls="drawer"
+          aria-expanded="false"
+          aria-haspopup="dialog"
+        >
+          <span></span><span></span>
+        </button>
+      </div>
+    </header>
+    <dialog id="drawer" aria-label="Navigation">
+      <div class="bar">
+        <a class="brand" href="index.html"><img src="mark.svg" width="32" alt="" />Upcrest</a
+        ><button autofocus aria-label="Close menu">×</button>
+      </div>
+      <nav></nav>
+      <a class="btn primary" href="brief.html">Start a brief →</a>
+    </dialog>
+    <main id="main">
+      <section id="process">
+        <div class="wrap split">
+          <div>
+            <div class="tag">How it works</div>
+            <h1>From first look to handover.</h1>
+          </div>
+          <ol>
+            <li>
+              <h3>Assess the problem</h3>
+              Tell us what happens today and what should change. We check feasibility, dependencies and access
+              needs.
+            </li>
+            <li>
+              <h3>Agree on a quote</h3>
+              Review the deliverables, exclusions, price, schedule and support terms before work starts.
+            </li>
+            <li>
+              <h3>Build and test</h3>
+              We develop in a separate environment where possible, check common failure cases and share a
+              preview for review.
+            </li>
+            <li>
+              <h3>Deliver and support</h3>
+              After approval, we hand over the work, setup notes and recovery steps. We agree how to report
+              issues and what ongoing help covers.
+            </li>
+          </ol>
+        </div>
+      </section>
+    </main>
+    <footer class="wrap bar">
+      <a class="brand" href="index.html"><img src="mark.svg" width="32" alt="" />Upcrest</a
+      ><a href="faq.html#data">Privacy</a><a href="demos.html">Demos →</a>
+    </footer>
+  </body>
+</html>

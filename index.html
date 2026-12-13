@@ -27,15 +27,34 @@
     <a class="skip" href="#main">Skip to content</a>
     <header>
       <div class="wrap bar">
-        <a class="brand" href="#top"><img src="mark.svg" width="40" height="34" alt="" />Upcrest</a>
+        <a class="brand" aria-current="page" href="index.html"
+          ><img src="mark.svg" width="40" height="34" alt="" />Upcrest</a
+        >
         <nav id="links">
-          <a href="services.html">Services</a><a href="demos.html">Demos</a><a href="#process">How it works</a
-          ><a href="#faq">FAQs</a>
+          <a href="services.html">Services</a><a href="demos.html">Demos</a
+          ><a href="process.html">How it works</a><a href="faq.html">FAQs</a>
         </nav>
-        <a class="btn" href="#quote">Start a brief <i aria-hidden="true"></i></a>
-        <button id="menu" aria-label="Menu" aria-controls="links" aria-expanded="false">☰</button>
+        <a class="btn" href="brief.html">Start a brief <i aria-hidden="true"></i></a>
+        <button
+          id="menu"
+          aria-label="Menu"
+          aria-controls="drawer"
+          aria-expanded="false"
+          aria-haspopup="dialog"
+        >
+          <span></span><span></span>
+        </button>
       </div>
     </header>
+    <dialog id="drawer" aria-label="Navigation">
+      <div class="bar">
+        <a class="brand" aria-current="page" href="index.html"
+          ><img src="mark.svg" width="32" alt="" />Upcrest</a
+        ><button autofocus aria-label="Close menu">×</button>
+      </div>
+      <nav></nav>
+      <a class="btn primary" href="brief.html">Start a brief →</a>
+    </dialog>
     <main id="main">
       <div class="hero wrap">
         <div>
@@ -43,373 +62,55 @@
           <h1>Digital problems.<br /><em>Solved.</em></h1>
           <p>We fix websites, automate repetitive work and connect the tools your business relies on.</p>
           <div class="actions">
-            <a class="btn primary" href="#quote">Start a brief <i aria-hidden="true"></i></a
-            ><a class="btn outline" href="#work">Try the demos <span>↓</span></a>
+            <a class="btn primary" href="brief.html">Start a brief <i aria-hidden="true"></i></a
+            ><a class="btn outline" href="demos.html">Try the demos <span>→</span></a>
           </div>
         </div>
         <img class="stack" src="stack.svg" alt="" width="620" height="540" />
       </div>
-      <section id="services">
-        <div class="wrap split">
-          <div>
-            <div class="tag">Services</div>
-            <h2>How can we help?</h2>
-            <p>
-              From a single broken page to a custom workflow. For businesses and individuals in Ireland, the
-              UK and worldwide.
-            </p>
-            <a class="btn outline" href="services.html">Explore all services →</a><a class="textLink" href="#quote" data-service="9">Unsure? Describe the problem →</a>
-            <small
-              >Estimates in working days after access and scope are agreed. Timing depends on
-              complexity.</small
-            >
-          </div>
-          <div>
-            <details>
-              <summary>
-                <svg viewBox="0 0 24 24" aria-hidden="true">
-                  <path d="M14 5a5 5 0 0 0-6 6l-6 6 4 4 6-6a5 5 0 0 0 6-6l-3 3-3-3Z" /></svg
-                >Website repairs
-              </summary>
-              <p>
-                A contact form works on desktop but fails on mobile. We reproduce the fault, patch the cause
-                and retest the affected browsers so visitors can finish their enquiry.
-              </p>
-              <b>Typical scope · 1–3 days</b>
-              <div class="actions">
-                <a data-service="1" href="#quote">Prepare a brief <i aria-hidden="true"></i></a
-                ><a href="#compare">Demo · Website redesign →</a>
-              </div>
-            </details>
-            <details>
-              <summary>
-                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17l6-6 4 4 8-10m-7 0h7v7" /></svg
-                >Website improvements
-              </summary>
-              <p>
-                Customers miss the booking link on a busy homepage. We simplify the layout, improve contrast
-                and test the path from arrival to appointment. You get updated pages and a review of the
-                changes.
-              </p>
-              <b>Typical scope · 3–7 days</b>
-              <div class="actions">
-                <a data-service="2" href="#quote">Prepare a brief <i aria-hidden="true"></i></a
-                ><a href="#compare">Demo · Website redesign →</a>
-              </div>
-            </details>
-            <details>
-              <summary>
-                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2 4 14h7l-1 8 10-12h-7Z" /></svg
-                >Business automation
-              </summary>
-              <p>
-                Staff copy every sale into a tracker. We map the steps, automate the transfer and add an
-                exception report so missed orders can be recovered without creating duplicates.
-              </p>
-              <b>Typical scope · 5–15 days</b>
-              <div class="actions">
-                <a data-service="3" href="#quote">Prepare a brief <i aria-hidden="true"></i></a
-                ><a href="#sales">Demo · Sales automation →</a>
-              </div>
-            </details>
-            <details>
-              <summary>
-                <svg viewBox="0 0 24 24" aria-hidden="true">
-                  <path d="M10 7l2-2a5 5 0 0 1 7 7l-2 2M14 17l-2 2a5 5 0 0 1-7-7l2-2M9 15l6-6" /></svg
-                >API & software integrations
-              </summary>
-              <p>
-                Your shop and invoicing tool disagree. We match fields, connect supported APIs and provide
-                error logs and retry instructions so your team can reconcile records.
-              </p>
-              <b>Typical scope · 5–20 days</b>
-              <div class="actions">
-                <a data-service="4" href="#quote">Prepare a brief <i aria-hidden="true"></i></a
-                ><a href="#sales">Demo · Sales automation →</a>
-              </div>
-            </details>
-            <details>
-              <summary>
-                <svg viewBox="0 0 24 24" aria-hidden="true">
-                  <path d="M3 5h18v16H3zM7 3v4m10-4v4M3 10h18" /></svg
-                >Booking & appointment systems
-              </summary>
-              <p>
-                You arrange every visit over email. We configure services, availability and confirmations in a
-                compatible scheduler and test the booking journey so customers can pick a time themselves.
-              </p>
-              <b>Typical scope · 2–7 days</b>
-              <div class="actions">
-                <a data-service="5" href="#quote">Prepare a brief <i aria-hidden="true"></i></a
-                ><a href="concepts.html#barber-plan">Demo · Harlow Barber Club →</a>
-              </div>
-            </details>
-            <details>
-              <summary>
-                <svg viewBox="0 0 24 24" aria-hidden="true">
-                  <path d="M3 4h18v16H3zM3 9h18M3 14h18M10 9v11" /></svg
-                >Spreadsheet & database automation
-              </summary>
-              <p>
-                Different branches send inconsistent sales files. We build a repeatable import with duplicate
-                checks, a review list and a summary report so totals are easier to verify.
-              </p>
-              <b>Typical scope · 3–10 days</b>
-              <div class="actions">
-                <a data-service="6" href="#quote">Prepare a brief <i aria-hidden="true"></i></a
-                ><a href="#sheet">Demo · Spreadsheet cleanup →</a>
-              </div>
-            </details>
-            <details>
-              <summary>
-                <svg viewBox="0 0 24 24" aria-hidden="true">
-                  <path d="M8 6l-6 6 6 6m8-12 6 6-6 6M14 3l-4 18" /></svg
-                >Custom website development
-              </summary>
-              <p>
-                A local contractor needs better job details before calling back. We design and build a
-                responsive website with a guided project planner, search metadata and editing notes.
-              </p>
-              <b>Typical scope · 10–25 days</b>
-              <div class="actions">
-                <a data-service="7" href="#quote">Prepare a brief <i aria-hidden="true"></i></a
-                ><a href="concepts.html#electric">Demo · Westline Electrical →</a>
-              </div>
-            </details>
-            <details>
-              <summary>
-                <svg viewBox="0 0 24 24" aria-hidden="true">
-                  <path d="M2 7l10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5" /></svg
-                >Bespoke digital solutions
-              </summary>
-              <p>
-                Your team loses track of follow-ups across inboxes. We prototype a shared job queue with
-                owners, stages and reminders. You get a tested first version and a guide to daily use.
-              </p>
-              <b>Typical scope · 10–30+ days</b>
-              <div class="actions">
-                <a data-service="8" href="#quote">Prepare a brief <i aria-hidden="true"></i></a
-                ><a href="enquiries.html">Demo · Enquiry dashboard →</a>
-              </div>
-            </details>
-          </div>
-        </div>
-      </section>
-      <section id="work">
+      <section>
         <div class="wrap">
-          <div class="tag">Demos</div>
-          <h2>Try it yourself.</h2>
-          <p>
-            Interactive examples with fictional businesses and data. Nothing connects to a live account, sends
-            a message or makes a reservation.
-          </p>
-          <div class="lab">
-            <div class="choices">
-              <a href="#sales"><strong>Sales automation</strong><small>Recover missing orders</small></a>
-              <a href="enquiries.html"
-                ><strong>Enquiry dashboard</strong><small>Track jobs and follow-ups</small></a
-              >
-              <a href="concepts.html#barber-plan"
-                ><strong>Harlow Barber Club</strong><small>Preview a booking</small></a
-              >
-              <a href="#sheet"><strong>Spreadsheet cleanup</strong><small>Clean a sales report</small></a>
-              <a href="#compare"><strong>Website redesign</strong><small>Compare before and after</small></a>
-              <a href="concepts.html#electric"
-                ><strong>Westline Electrical</strong><small>Plan an electrical job</small></a
-              >
-              <a href="concepts.html#garden"
-                ><strong>Alder &amp; Fern</strong><small>Explore a planting guide</small></a
-              >
-            </div>
-            <div class="panel">
-              <article id="sales">
-                <div class="tag">Sales simulation</div>
-                <h3>Order reconciliation</h3>
-                <p>
-                  Match each shop order to one ledger entry. Replay the latest sale to test duplicate protection, then recover the gap.
-                </p>
-                <div id="feed"></div>
-                <div class="actions">
-                  <button id="sale">New sale</button><button id="repeat">Replay last</button
-                  ><button id="recover">Recover missing</button>
-                </div>
-                <p role="status" id="result"></p>
-                <button class="reset">Reset demo</button>
-                <a class="textLink" data-service="3" href="#quote">Automate a workflow →</a>
-              </article>
-              <article hidden id="sheet">
-                <div class="tag">Spreadsheet simulation</div>
-                <h3>Weekly shop report</h3>
-                <p>Standardise names and amounts, remove repeated IDs and set aside incomplete rows.</p>
-                <div id="rows"></div>
-                <button id="clean">Clean &amp; report</button> <button class="reset">Reset demo</button>
-                <p role="status" id="report"></p>
-                <a class="textLink" data-service="6" href="#quote">Organise my data →</a>
-              </article>
-              <article hidden id="compare">
-                <div class="tag">Fictional website</div>
-                <h3>Make booking easier</h3>
-                <div class="actions">
-                  <button aria-pressed="false" id="before">Before</button
-                  ><button aria-pressed="true" id="after">After</button>
-                </div>
-                <div class="sample">
-                  <b>Harlow Barber Club</b>
-                  <h3>A good cut takes time.</h3>
-                  <p>Dublin 8 · Classic cut · €28 · 30 min</p>
-                  <a class="btn" href="concepts.html#barber-plan">Choose a time <i aria-hidden="true"></i></a>
-                </div>
-                <p id="reason" role="status">
-                  A visible price, duration and direct route to available slots remove guesswork.
-                </p>
-                <a class="textLink" data-service="2" href="#quote">Improve my website →</a>
-              </article>
-            </div>
+          <div class="tag">Services</div>
+          <h2>How can we help?</h2>
+          <div class="tiles">
+            <a href="service-repairs.html">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M14 5a5 5 0 0 0-6 6l-6 6 4 4 6-6a5 5 0 0 0 6-6l-3 3-3-3Z" /></svg
+              >Website repairs </a
+            ><a href="service-improvements.html">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17l6-6 4 4 8-10m-7 0h7v7" /></svg
+              >Website improvements </a
+            ><a href="service-automation.html">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2 4 14h7l-1 8 10-12h-7Z" /></svg
+              >Business automation </a
+            ><a href="service-integrations.html">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M10 7l2-2a5 5 0 0 1 7 7l-2 2M14 17l-2 2a5 5 0 0 1-7-7l2-2M9 15l6-6" /></svg
+              >API & software integrations </a
+            ><a href="service-booking.html">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M3 5h18v16H3zM7 3v4m10-4v4M3 10h18" /></svg
+              >Booking & appointment systems </a
+            ><a href="service-spreadsheets.html">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M3 4h18v16H3zM3 9h18M3 14h18M10 9v11" /></svg
+              >Spreadsheet & database automation </a
+            ><a href="service-development.html">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M8 6l-6 6 6 6m8-12 6 6-6 6M14 3l-4 18" /></svg
+              >Custom website development </a
+            ><a href="service-bespoke.html">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M2 7l10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5" /></svg
+              >Bespoke digital solutions
+            </a>
           </div>
-        </div>
-      </section>
-      <section id="process">
-        <div class="wrap split">
-          <div>
-            <div class="tag">How it works</div>
-            <h2>From first look to handover.</h2>
-          </div>
-          <ol>
-            <li>
-              <h3>Assess the problem</h3>
-              Tell us what happens today and what should change. We check feasibility, dependencies and access
-              needs.
-            </li>
-            <li>
-              <h3>Agree on a quote</h3>
-              Review the deliverables, exclusions, price, schedule and support terms before work starts.
-            </li>
-            <li>
-              <h3>Build and test</h3>
-              We develop in a separate environment where possible, check common failure cases and share a
-              preview for review.
-            </li>
-            <li>
-              <h3>Deliver and support</h3>
-              After approval, we hand over the work, setup notes and recovery steps. We agree how to report
-              issues and what ongoing help covers.
-            </li>
-          </ol>
-        </div>
-      </section>
-      <section id="faq">
-        <div class="wrap split">
-          <div>
-            <div class="tag">FAQs</div>
-            <h2>Good to know.</h2>
-          </div>
-          <div>
-            <details>
-              <summary>How much will my project cost?</summary>
-              <p>
-                Initial quotes are free. We price each job based on investigation, build time, testing and
-                handover. Any paid discovery, licences or recurring costs need separate approval.
-              </p>
-            </details>
-            <details>
-              <summary>Can you work with my current setup?</summary>
-              <p>
-                Often, yes. Tell us which platform or tools you use. We check supported connections,
-                permissions and plan limits before recommending a change.
-              </p>
-            </details>
-            <details>
-              <summary>What if I only need a small fix?</summary>
-              <p>
-                Describe the fault and the steps that trigger it. We can scope a single repair and explain
-                what testing is included.
-              </p>
-            </details>
-            <details>
-              <summary>Can we work together remotely?</summary>
-              <p>
-                Yes. We can review a brief in English and agree on a timezone, currency and review schedule
-                before starting.
-              </p>
-            </details>
-            <details>
-              <summary>Are these client projects?</summary>
-              <p>
-                All examples are fictional. They demonstrate specific interactions and logic. Live
-                integrations require separate configuration and testing.
-              </p>
-            </details>
-            <details id="data">
-              <summary>How do you handle data?</summary>
-              <p>
-                This preview has no analytics or submission endpoint. The enquiry dashboard stores fictional
-                examples in session storage. The hosting provider may log page requests. Use sample
-                information only. For real projects we agree on minimum access, retention and deletion before
-                handling data.
-              </p>
-            </details>
-          </div>
-        </div>
-      </section>
-      <section id="quote">
-        <div class="wrap split">
-          <div>
-            <div class="tag">Free quote preview</div>
-            <h2>What needs solving?</h2>
-            <p>Prepare a project brief. Include what you’ve tried and what a good result looks like.</p>
-            <p>
-              <strong>Review mode · No submission</strong><br />Use fictional details only. Your draft stays
-              on this page. Never include passwords, API keys or customer records.
-            </p>
-          </div>
-          <form autocomplete="off" novalidate>
-            <div class="wide example"><button type="button" id="example">Use a fictional example</button></div>
-            <label>Name<input required maxlength="80" /></label
-            ><label>Business (optional)<input maxlength="100" /></label>
-            <label>Email<input type="email" required maxlength="150" /></label
-            ><label
-              >Service<select required>
-                <option value="">Choose a service</option>
-                <option>Website repairs</option>
-                <option>Website improvements</option>
-                <option>Business automation</option>
-                <option>API & software integrations</option>
-                <option>Booking & appointment systems</option>
-                <option>Spreadsheet & database automation</option>
-                <option>Custom website development</option>
-                <option>Bespoke digital solutions</option>
-                <option>Help me decide</option>
-              </select></label
-            >
-            <label class="wide"
-              >What’s going wrong? (10 characters minimum)<textarea
-                required
-                minlength="10"
-                maxlength="3000"
-                rows="4"
-              ></textarea>
-            </label>
-            <label class="wide"
-              >Website (optional)<input type="url" placeholder="https://example.com" maxlength="500"
-            /></label>
-            <label>Budget (optional)<input placeholder="Amount and currency" maxlength="60" /></label
-            ><label>Target date (optional)<input type="date" /></label>
-            <div class="wide">
-              <button class="btn primary" disabled>Preview quote request <i aria-hidden="true"></i></button>
-              <button type="reset">Clear</button>
-            </div>
-            <output class="wide" tabindex="-1" role="status"></output>
-            <div class="wide" id="editBrief" hidden>
-              <button type="button">Edit brief</button>
-              <p>In a live enquiry, we’d check feasibility and clarify any gaps before quoting the scope, cost and timing. This preview ends here.</p>
-            </div>
-          </form>
         </div>
       </section>
     </main>
     <footer class="wrap bar">
-      <a class="brand" href="#top"><img src="mark.svg" width="34" alt="" />Upcrest</a
-      ><a href="#data" id="privacy">Privacy</a><a href="#top">Back to top ↑</a>
+      <a class="brand" href="index.html"><img src="mark.svg" width="32" alt="" />Upcrest</a
+      ><a href="faq.html#data">Privacy</a><a href="demos.html">Demos →</a>
     </footer>
   </body>
 </html>
