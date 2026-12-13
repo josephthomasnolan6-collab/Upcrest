@@ -10,7 +10,7 @@ function menu(open) {
 }
 $("#menu").onclick = () => menu(!$("#links").classList.contains("open"))
 document.addEventListener("click", (e) => {
-  if (!e.target.closest("#menu")) menu(false)
+  if (!e.target.closest("#menu, #links") || e.target.closest("#links a")) menu(false)
 })
 document.addEventListener("keydown", (e) => {
   if (e.key === "Escape" && $("#links").classList.contains("open")) {
@@ -250,3 +250,26 @@ function followSection() {
 }
 followSection()
 window.addEventListener("hashchange", followSection)
+
+ // Keep the main navigation aligned with the visible section.
+const navLinks = all("header nav a")
+const navSections = navLinks.map(a => $(a.hash)).filter(Boolean)
+function updateNavigation() {
+  const offset = $("header").getBoundingClientRect().height + 32
+  const current = navSections.filter(section => section.getBoundingClientRect().top <= offset).at(-1)
+  navLinks.forEach(a => {
+    if (current && a.hash === "#" + current.id && $("#quote").getBoundingClientRect().top > offset) a.setAttribute("aria-current", "location")
+    else a.removeAttribute("aria-current")
+  })
+}
+let navigationFrame = 0
+window.addEventListener("scroll", () => {
+  if (navigationFrame) return
+  navigationFrame = requestAnimationFrame(() => {
+    navigationFrame = 0
+    updateNavigation()
+  })
+}, { passive: true })
+window.addEventListener("resize", updateNavigation)
+window.addEventListener("hashchange", updateNavigation)
+updateNavigation()
